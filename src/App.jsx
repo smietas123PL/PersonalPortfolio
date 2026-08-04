@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import heroVideo from './assets/hero-video.mp4'
+import uewLogo from './assets/logos/uew-crop.png'
+import wsbLogo from './assets/logos/wsb-merito-crop.png'
+import pwrLogo from './assets/logos/pwr.png'
+import zsmLogo from './assets/logos/zsm.png'
+import peopleCertLogo from './assets/logos/peoplecert.svg'
+import scrumStudyLogo from './assets/logos/scrumstudy-crop.png'
+import apmgLogo from './assets/logos/apmg-crop.png'
+import axelosLogo from './assets/logos/axelos-crop.png'
+import ckeLogo from './assets/logos/cke-crop.png'
+import presenseProject from './assets/projects/presense-roadmap.webp'
+import aiAgentsProject from './assets/projects/ai-agents-team.webp'
+import financeDashboardProject from './assets/projects/finance-dashboard.webp'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -15,12 +27,14 @@ const copy = {
       menu: 'Menu',
       about: 'O mnie',
       expertise: 'Obszar działania',
+      proof: 'Dowody wdrożeniowe',
       approach: 'Podejście',
       contact: 'Kontakt',
       linkedin: 'LinkedIn',
       close: 'Zamknij menu',
       open: 'Otwórz menu',
       language: 'Zmień język',
+      primaryNavigation: 'Główna nawigacja',
     },
     hero: {
       title: (
@@ -31,7 +45,7 @@ const copy = {
         </>
       ),
       lead:
-        'Łączę technologię, ludzi i odpowiedzialne delivery — od pomysłu po rozwiązanie gotowe do skalowania.',
+        'Łączę technologię, ludzi i odpowiedzialne delivery - od pomysłu po rozwiązanie gotowe do skalowania.',
       primary: 'Poznaj moje podejście',
       scroll: 'Przewiń, aby poznać więcej',
       tags: ['AI Delivery', 'Automation', 'Leadership'],
@@ -40,7 +54,7 @@ const copy = {
       kicker: 'O mnie',
       title: 'Od strategii do działającego rozwiązania.',
       body:
-        'Nazywam się Grzegorz Cieślik. Kieruję organizacjami IT i zespołami, które zamieniają złożone potrzeby biznesowe w konkretne rezultaty. Dziś rozwijam portfolio wokół automatyzacji, praktycznych wdrożeń AI oraz modeli pracy, które pozwalają bezpiecznie skalować zmianę.',
+        'Nazywam się Grzegorz Cieślik. Kieruję organizacjami IT i zespołami, które zamieniają złożone potrzeby biznesowe w konkretne, mierzalne rezultaty. Rozwijam portfolio wokół automatyzacji, praktycznych wdrożeń AI oraz modeli pracy, które pomagają organizacjom bezpiecznie przechodzić od pomysłu do stabilnego rozwiązania produkcyjnego.',
       quote:
         'Technologia ma wartość dopiero wtedy, gdy upraszcza pracę, poprawia decyzje i zostaje przyjęta przez ludzi.',
       facts: [
@@ -50,7 +64,7 @@ const copy = {
       ],
       credentials: {
         kicker: 'Rozwój zawodowy',
-        title: 'Edukacja, kursy i certyfikaty.',
+        title: 'Edukacja i certyfikaty.',
         lead:
           'Łączę techniczne wykształcenie z zarządzaniem, delivery i metodykami prowadzenia zmiany. Poniżej znajdują się ukończone programy oraz historia certyfikacji.',
         educationLabel: 'Wykształcenie i programy',
@@ -58,7 +72,8 @@ const copy = {
         education: [
           {
             years: '2022–2024',
-            mark: 'UEW',
+            logo: uewLogo,
+            logoAlt: 'Uniwersytet Ekonomiczny we Wrocławiu',
             degree: 'Executive Master of Business Administration',
             institution: 'Uniwersytet Ekonomiczny we Wrocławiu',
             note:
@@ -66,82 +81,95 @@ const copy = {
           },
           {
             years: '2019–2020',
-            mark: 'WSB',
+            logo: wsbLogo,
+            logoAlt: 'Uniwersytet WSB Merito',
             degree: 'Studia podyplomowe — Studia Menadżerskie',
             institution: 'Uniwersytet WSB Merito Wrocław',
           },
           {
             years: '2017–2018',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Studia podyplomowe — Team Leader / Kierownik Zespołu',
             institution: 'Politechnika Wrocławska',
           },
           {
             years: '2014–2015',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Magister — Teleinformatyka',
             institution: 'Politechnika Wrocławska',
           },
           {
             years: '2010–2014',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Inżynier — Teleinformatyka',
             institution: 'Politechnika Wrocławska',
           },
           {
             years: '2006–2010',
-            mark: 'T6',
+            logo: zsmLogo,
+            logoAlt: 'Zespół Szkół Mechanicznych w Świdnicy',
             degree: 'Technik informatyk',
             institution: 'Technikum nr 6 w Świdnicy',
           },
         ],
         certifications: [
           {
-            mark: 'P2',
+            logo: peopleCertLogo,
+            logoAlt: 'PeopleCert',
             name: 'PRINCE2 Agile® Practitioner',
             issuer: 'PeopleCert',
             issued: '2022',
             status: 'Ważność poświadczenia zakończona w 2025',
           },
           {
-            mark: 'P2',
+            logo: peopleCertLogo,
+            logoAlt: 'PeopleCert',
             name: 'PRINCE2 Agile® Foundation',
             issuer: 'PeopleCert',
             issued: '2022',
           },
           {
-            mark: 'SM',
+            logo: scrumStudyLogo,
+            logoAlt: 'SCRUMstudy',
             name: 'Scrum Master Certified (SMC)',
             issuer: 'SCRUMstudy',
             issued: '2022',
             status: 'Ważność poświadczenia zakończona w 2025',
           },
           {
-            mark: 'AP',
+            logo: apmgLogo,
+            logoAlt: 'APMG International',
             name: 'AgilePM® Foundation',
             issuer: 'APMG International',
             issued: '2021',
           },
           {
-            mark: 'AB',
+            logo: apmgLogo,
+            logoAlt: 'APMG International',
             name: 'AgileBA® Foundation',
             issuer: 'APMG International',
             issued: '2019',
           },
           {
-            mark: 'P2',
+            logo: axelosLogo,
+            logoAlt: 'AXELOS',
             name: 'PRINCE2® Foundation',
             issuer: 'AXELOS Global Best Practice',
             issued: '2017',
           },
           {
-            mark: 'IT',
+            logo: axelosLogo,
+            logoAlt: 'AXELOS',
             name: 'ITIL® Foundation v3',
             issuer: 'AXELOS Global Best Practice',
             issued: '2014',
           },
           {
-            mark: 'IT',
+            logo: ckeLogo,
+            logoAlt: 'Centralna Komisja Egzaminacyjna',
             name: 'Dyplom potwierdzający kwalifikacje zawodowe',
             issuer: 'Centralna Komisja Egzaminacyjna',
             issued: '2010',
@@ -158,21 +186,55 @@ const copy = {
           description:
             'Identyfikacja pracy manualnej, projektowanie przepływów i łączenie narzędzi tak, aby proces był prostszy, szybszy i mierzalny.',
           points: ['Workflow automation', 'Integracje systemów', 'Process discovery'],
-          icon: AutomationIcon,
         },
         {
           title: 'Praktyczne wdrożenia AI',
           description:
-            'Od wyboru przypadku użycia po prototyp, governance i produkcję — z naciskiem na jakość, bezpieczeństwo i adopcję.',
+            'Od wyboru przypadku użycia po prototyp, governance i produkcję - z naciskiem na jakość, bezpieczeństwo i adopcję.',
           points: ['AI use cases', 'Agenci i copiloci', 'Responsible AI'],
-          icon: AiDeliveryIcon,
         },
         {
           title: 'Transformacja i delivery',
           description:
             'Porządkowanie odpowiedzialności, priorytetów i sposobu współpracy, aby technologia rzeczywiście dowoziła wynik biznesowy.',
           points: ['Operating model', 'Product & delivery', 'High-performing teams'],
-          icon: TransformationIcon,
+        },
+      ],
+    },
+    proof: {
+      kicker: 'Dowody wdrożeniowe',
+      title: 'Od koncepcji do konkretnego artefaktu.',
+      lead:
+        'Wybrane materiały pokazujące, jak przekładam strategię AI na architekturę rozwiązania, model pracy i plan wdrożenia. Zakres publiczny został ograniczony do informacji, które mogą być pokazane w portfolio.',
+      view: 'Zobacz materiał',
+      note: 'Materiały koncepcyjne i wdrożeniowe. Szczegóły organizacyjne oraz dane wrażliwe pozostają poza zakresem publicznym.',
+      projects: [
+        {
+          title: 'PreSense — plan wdrożeniowy 2027',
+          eyebrow: 'Koncepcja wdrożeniowa · AI + operacje',
+          description:
+            'Czteroetapowa mapa przejścia od strategii i przygotowania, przez integrację oraz pilotaż, do skalowania rozwiązania AI wspierającego predykcję, alerty i automatyzację operacji.',
+          tags: ['Strategia i KPI', 'Integracja danych', 'Pilotaż i skalowanie'],
+          image: presenseProject,
+          imageAlt: 'Koncepcja wdrożeniowa PreSense z planem etapów na 2027 rok',
+        },
+        {
+          title: 'AI Agents Team — website building',
+          eyebrow: 'Prototyp platformy · multi-agent workflow',
+          description:
+            'Koncepcja orkiestracji wyspecjalizowanych agentów AI odpowiedzialnych za strategię, UX/UI, treść, frontend, backend, QA, SEO i publikację strony - od briefu do wdrożenia.',
+          tags: ['Orkiestracja agentów', 'Human-in-the-loop', 'QA i publikacja'],
+          image: aiAgentsProject,
+          imageAlt: 'Dashboard zespołu agentów AI budujących stronę internetową',
+        },
+        {
+          title: 'Finance dashboard',
+          eyebrow: 'Agent AI · analityka finansowa',
+          description:
+            'Koncepcja agenta finansowego łączącego monitoring KPI, prognozy, scenariusze, alerty ryzyka i rekomendacje zarządcze w jednym dashboardzie wspierającym decyzje w czasie rzeczywistym.',
+          tags: ['Monitoring KPI', 'Forecast i scenariusze', 'Alerty i rekomendacje'],
+          image: financeDashboardProject,
+          imageAlt: 'Koncepcja agenta AI i zaawansowanego dashboardu finansowego',
         },
       ],
     },
@@ -180,20 +242,32 @@ const copy = {
       kicker: 'Podejście',
       title: 'Mniej prezentacji. Więcej wartości na produkcji.',
       body:
-        'Każde wdrożenie zaczynam od problemu i decyzji, którą trzeba poprawić — nie od narzędzia. Dzięki temu AI staje się częścią procesu, a nie osobnym eksperymentem.',
+        'Każde wdrożenie zaczynam od problemu i decyzji, którą trzeba poprawić - nie od narzędzia. Dzięki temu AI staje się częścią procesu, a nie osobnym eksperymentem.',
       steps: [
-        ['01', 'Odkryj', 'Zrozum proces, użytkowników, dane i prawdziwy koszt problemu.'],
-        ['02', 'Wybierz', 'Ustal przypadek użycia z jasną wartością, ryzykiem i właścicielem.'],
-        ['03', 'Wdróż', 'Zbuduj mały, działający produkt i szybko zweryfikuj go w praktyce.'],
-        ['04', 'Skaluj', 'Dodaj governance, pomiar efektów i model odpowiedzialności.'],
+        ['Odkryj', 'Mapuję proces, użytkowników, dane i rzeczywisty koszt problemu. Wspólnie ustalamy, gdzie automatyzacja lub AI może przynieść mierzalną zmianę.'],
+        ['Wybierz', 'Priorytetyzuję przypadek użycia według wartości, ryzyka, dostępności danych i gotowości organizacji. Każdy temat otrzymuje właściciela oraz jasne kryteria sukcesu.'],
+        ['Wdróż', 'Buduję najmniejszy użyteczny produkt, integruję go z procesem i sprawdzam na realnych użytkownikach. Feedback trafia bezpośrednio do kolejnych iteracji.'],
+        ['Skaluj', 'Po potwierdzeniu wartości dodaję governance, pomiar efektów, bezpieczeństwo i model operacyjny, który pozwala rozwiązaniu działać stabilnie w produkcji.'],
       ],
     },
     contact: {
       kicker: 'Kontakt',
       title: 'Masz proces, który powinien działać lepiej?',
       body:
-        'Porozmawiajmy o automatyzacji, wdrożeniu AI lub transformacji sposobu pracy zespołu technologicznego.',
-      cta: 'Napisz do mnie na LinkedIn',
+        'Opisz krótko wyzwanie, proces lub pomysł na wdrożenie. Formularz przygotuje wiadomość w Twoim domyślnym programie pocztowym - bez zapisywania danych na stronie.',
+      cta: 'kontakt@gregcieslik.pl',
+      form: {
+        name: 'Imię i nazwisko',
+        email: 'E-mail',
+        company: 'Firma / organizacja',
+        topic: 'Temat rozmowy',
+        topics: ['Automatyzacja procesu', 'Wdrożenie AI', 'Transformacja i delivery', 'Inny temat'],
+        message: 'Wiadomość',
+        messagePlaceholder: 'Jaki proces lub problem warto usprawnić? Jaki efekt chcesz osiągnąć?',
+        submit: 'Przygotuj e-mail',
+        note: 'Po kliknięciu otworzy się Twój domyślny program pocztowy.',
+        subject: 'Zapytanie ze strony gregcieslik.pl',
+      },
       location: 'Wrocław, Polska',
       copyright: 'Grzegorz Cieślik',
     },
@@ -208,12 +282,14 @@ const copy = {
       menu: 'Menu',
       about: 'About',
       expertise: 'Expertise',
+      proof: 'Implementation proof',
       approach: 'Approach',
       contact: 'Contact',
       linkedin: 'LinkedIn',
       close: 'Close menu',
       open: 'Open menu',
       language: 'Change language',
+      primaryNavigation: 'Primary navigation',
     },
     hero: {
       title: (
@@ -224,7 +300,7 @@ const copy = {
         </>
       ),
       lead:
-        'I connect technology, people and accountable delivery — from an idea to a solution ready to scale.',
+        'I connect technology, people and accountable delivery - from an idea to a solution ready to scale.',
       primary: 'Explore my approach',
       scroll: 'Scroll to learn more',
       tags: ['AI Delivery', 'Automation', 'Leadership'],
@@ -233,7 +309,7 @@ const copy = {
       kicker: 'About',
       title: 'From strategy to a working solution.',
       body:
-        'My name is Grzegorz Cieślik. I lead IT organisations and teams that turn complex business needs into tangible outcomes. I am building my portfolio around automation, practical AI deployments and operating models that help organisations scale change safely.',
+        'My name is Grzegorz Cieślik. I lead IT organisations and teams that turn complex business needs into concrete, measurable outcomes. I am building my portfolio around automation, applied AI delivery and operating models that help organisations move safely from an idea to a stable production solution.',
       quote:
         'Technology creates value only when it simplifies work, improves decisions and is adopted by people.',
       facts: [
@@ -243,7 +319,7 @@ const copy = {
       ],
       credentials: {
         kicker: 'Professional development',
-        title: 'Education, programmes and certifications.',
+        title: 'Education and certifications.',
         lead:
           'I combine a technical foundation with management, delivery and structured change methods. Below are completed programmes and my certification history.',
         educationLabel: 'Education and programmes',
@@ -251,7 +327,8 @@ const copy = {
         education: [
           {
             years: '2022–2024',
-            mark: 'UEW',
+            logo: uewLogo,
+            logoAlt: 'Uniwersytet Ekonomiczny we Wrocławiu',
             degree: 'Executive Master of Business Administration',
             institution: 'Wrocław University of Economics and Business',
             note:
@@ -259,82 +336,95 @@ const copy = {
           },
           {
             years: '2019–2020',
-            mark: 'WSB',
+            logo: wsbLogo,
+            logoAlt: 'Uniwersytet WSB Merito',
             degree: 'Postgraduate Managerial Studies',
             institution: 'WSB Merito University in Wrocław',
           },
           {
             years: '2017–2018',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Postgraduate Team Leader / Team Manager programme',
             institution: 'Wrocław University of Science and Technology',
           },
           {
             years: '2014–2015',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Master’s degree — Teleinformatics',
             institution: 'Wrocław University of Science and Technology',
           },
           {
             years: '2010–2014',
-            mark: 'PWr',
+            logo: pwrLogo,
+            logoAlt: 'Politechnika Wrocławska',
             degree: 'Engineer’s degree — Teleinformatics',
             institution: 'Wrocław University of Science and Technology',
           },
           {
             years: '2006–2010',
-            mark: 'T6',
+            logo: zsmLogo,
+            logoAlt: 'Zespół Szkół Mechanicznych w Świdnicy',
             degree: 'IT Technician',
             institution: 'Technical School No. 6 in Świdnica',
           },
         ],
         certifications: [
           {
-            mark: 'P2',
+            logo: peopleCertLogo,
+            logoAlt: 'PeopleCert',
             name: 'PRINCE2 Agile® Practitioner',
             issuer: 'PeopleCert',
             issued: '2022',
             status: 'Credential validity ended in 2025',
           },
           {
-            mark: 'P2',
+            logo: peopleCertLogo,
+            logoAlt: 'PeopleCert',
             name: 'PRINCE2 Agile® Foundation',
             issuer: 'PeopleCert',
             issued: '2022',
           },
           {
-            mark: 'SM',
+            logo: scrumStudyLogo,
+            logoAlt: 'SCRUMstudy',
             name: 'Scrum Master Certified (SMC)',
             issuer: 'SCRUMstudy',
             issued: '2022',
             status: 'Credential validity ended in 2025',
           },
           {
-            mark: 'AP',
+            logo: apmgLogo,
+            logoAlt: 'APMG International',
             name: 'AgilePM® Foundation',
             issuer: 'APMG International',
             issued: '2021',
           },
           {
-            mark: 'AB',
+            logo: apmgLogo,
+            logoAlt: 'APMG International',
             name: 'AgileBA® Foundation',
             issuer: 'APMG International',
             issued: '2019',
           },
           {
-            mark: 'P2',
+            logo: axelosLogo,
+            logoAlt: 'AXELOS',
             name: 'PRINCE2® Foundation',
             issuer: 'AXELOS Global Best Practice',
             issued: '2017',
           },
           {
-            mark: 'IT',
+            logo: axelosLogo,
+            logoAlt: 'AXELOS',
             name: 'ITIL® Foundation v3',
             issuer: 'AXELOS Global Best Practice',
             issued: '2014',
           },
           {
-            mark: 'IT',
+            logo: ckeLogo,
+            logoAlt: 'Central Examination Commission',
             name: 'Vocational qualification diploma',
             issuer: 'Central Examination Commission',
             issued: '2010',
@@ -351,21 +441,55 @@ const copy = {
           description:
             'Finding manual work, designing workflows and connecting tools so the process becomes simpler, faster and measurable.',
           points: ['Workflow automation', 'System integrations', 'Process discovery'],
-          icon: AutomationIcon,
         },
         {
           title: 'Applied AI delivery',
           description:
-            'From use-case selection through prototype, governance and production — with quality, security and adoption built in.',
+            'From use-case selection through prototype, governance and production - with quality, security and adoption built in.',
           points: ['AI use cases', 'Agents and copilots', 'Responsible AI'],
-          icon: AiDeliveryIcon,
         },
         {
           title: 'Transformation & delivery',
           description:
             'Clarifying ownership, priorities and collaboration so technology consistently delivers a business outcome.',
           points: ['Operating model', 'Product & delivery', 'High-performing teams'],
-          icon: TransformationIcon,
+        },
+      ],
+    },
+    proof: {
+      kicker: 'Implementation proof',
+      title: 'From an idea to a tangible delivery artefact.',
+      lead:
+        'Selected materials showing how I translate an AI strategy into solution architecture, an operating model and an implementation plan. The public scope is limited to information that can be shared in a portfolio.',
+      view: 'View artefact',
+      note: 'Concept and implementation materials. Organisational details and sensitive data remain outside the public scope.',
+      projects: [
+        {
+          title: 'PreSense — 2027 implementation roadmap',
+          eyebrow: 'Implementation concept · AI + operations',
+          description:
+            'A four-stage roadmap moving from strategy and preparation through integration and pilot delivery to scaling an AI solution for prediction, intelligent alerts and operational automation.',
+          tags: ['Strategy and KPIs', 'Data integration', 'Pilot and scale'],
+          image: presenseProject,
+          imageAlt: 'PreSense implementation concept with a four-stage roadmap for 2027',
+        },
+        {
+          title: 'AI Agents Team — website building',
+          eyebrow: 'Platform prototype · multi-agent workflow',
+          description:
+            'A concept for orchestrating specialised AI agents responsible for strategy, UX/UI, content, frontend, backend, QA, SEO and publishing - from the initial brief to deployment.',
+          tags: ['Agent orchestration', 'Human-in-the-loop', 'QA and publishing'],
+          image: aiAgentsProject,
+          imageAlt: 'Dashboard of an AI agent team building and deploying a website',
+        },
+        {
+          title: 'Finance dashboard',
+          eyebrow: 'AI agent · financial analytics',
+          description:
+            'A financial-agent concept combining KPI monitoring, forecasts, scenarios, risk alerts and management recommendations in one dashboard supporting real-time decisions.',
+          tags: ['KPI monitoring', 'Forecast and scenarios', 'Alerts and recommendations'],
+          image: financeDashboardProject,
+          imageAlt: 'Concept of an AI agent and an advanced financial dashboard',
         },
       ],
     },
@@ -373,20 +497,32 @@ const copy = {
       kicker: 'Approach',
       title: 'Fewer decks. More value in production.',
       body:
-        'Every implementation starts with the problem and the decision that needs to improve — not with the tool. This makes AI part of the workflow rather than a disconnected experiment.',
+        'Every implementation starts with the problem and the decision that needs to improve - not with the tool. This makes AI part of the workflow rather than a disconnected experiment.',
       steps: [
-        ['01', 'Discover', 'Understand the workflow, users, data and the true cost of the problem.'],
-        ['02', 'Select', 'Choose a use case with clear value, risk and accountable ownership.'],
-        ['03', 'Deliver', 'Build a small working product and validate it quickly in practice.'],
-        ['04', 'Scale', 'Add governance, outcome measurement and a clear operating model.'],
+        ['Discover', 'I map the workflow, users, data and the real cost of the problem. Together we identify where automation or AI can create a measurable improvement.'],
+        ['Select', 'I prioritise the use case by value, risk, data availability and organisational readiness. Every initiative receives an accountable owner and clear success criteria.'],
+        ['Deliver', 'I build the smallest useful product, connect it to the workflow and validate it with real users. Feedback moves directly into the next iterations.'],
+        ['Scale', 'Once value is proven, I add governance, outcome measurement, security and an operating model that keeps the solution reliable in production.'],
       ],
     },
     contact: {
       kicker: 'Contact',
       title: 'Have a process that should work better?',
       body:
-        'Let’s talk about automation, an AI implementation or a transformation of how a technology team works.',
-      cta: 'Message me on LinkedIn',
+        'Briefly describe the challenge, workflow or implementation idea. The form will prepare a message in your default email application - no data is stored by the website.',
+      cta: 'kontakt@gregcieslik.pl',
+      form: {
+        name: 'Full name',
+        email: 'Email',
+        company: 'Company / organisation',
+        topic: 'Conversation topic',
+        topics: ['Process automation', 'AI implementation', 'Transformation and delivery', 'Other'],
+        message: 'Message',
+        messagePlaceholder: 'Which process or problem should improve? What outcome are you looking for?',
+        submit: 'Prepare email',
+        note: 'Your default email application will open after clicking the button.',
+        subject: 'Enquiry from gregcieslik.pl',
+      },
       location: 'Wrocław, Poland',
       copyright: 'Grzegorz Cieślik',
     },
@@ -436,52 +572,10 @@ function ArrowUpRightIcon(props) {
   )
 }
 
-function AutomationIcon(props) {
-  return (
-    <IconBase {...props}>
-      <rect x="3" y="4" width="6" height="6" rx="1.5" />
-      <rect x="15" y="14" width="6" height="6" rx="1.5" />
-      <path d="M9 7h3a3 3 0 0 1 3 3v4M12 17H9a3 3 0 0 1-3-3v-4" />
-    </IconBase>
-  )
-}
 
-function AiDeliveryIcon(props) {
-  return (
-    <IconBase {...props}>
-      <path d="M9.5 4.2a3.2 3.2 0 0 0-3.1 4A3.5 3.5 0 0 0 7 15a3 3 0 0 0 5 2.2V6.6a2.5 2.5 0 0 0-2.5-2.4Z" />
-      <path d="M14.5 4.2a3.2 3.2 0 0 1 3.1 4A3.5 3.5 0 0 1 17 15a3 3 0 0 1-5 2.2M8.5 9.5H12M15.5 9.5H12M12 13.5h3" />
-      <circle cx="18.5" cy="5.5" r="1.5" />
-    </IconBase>
-  )
-}
 
-function TransformationIcon(props) {
-  return (
-    <IconBase {...props}>
-      <path d="M4 20V9l8-5 8 5v11M8 20v-5h8v5M8 10h.01M12 10h.01M16 10h.01" />
-      <path d="M3 20h18" />
-    </IconBase>
-  )
-}
 
-function GraduationIcon(props) {
-  return (
-    <IconBase {...props}>
-      <path d="m3 9 9-5 9 5-9 5-9-5Z" />
-      <path d="M7 11.3v4.2c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.2M21 9v6" />
-    </IconBase>
-  )
-}
 
-function CertificateIcon(props) {
-  return (
-    <IconBase {...props}>
-      <rect x="4" y="3" width="16" height="14" rx="2" />
-      <path d="M8 7h8M8 11h5M9 17v4l3-2 3 2v-4" />
-    </IconBase>
-  )
-}
 
 function LinkedInIcon({ size = 18, ...props }) {
   return (
@@ -574,6 +668,7 @@ function MenuOverlay({ open, onClose, text }) {
   const links = [
     ['#about', text.about],
     ['#expertise', text.expertise],
+    ['#proof', text.proof],
     ['#approach', text.approach],
     ['#contact', text.contact],
   ]
@@ -595,7 +690,7 @@ function MenuOverlay({ open, onClose, text }) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -12, opacity: 0 }}
             transition={{ duration: 0.55, ease }}
-            aria-label="Primary navigation"
+            aria-label={text.primaryNavigation}
           >
             {links.map(([href, label], index) => (
               <motion.a
@@ -733,25 +828,24 @@ function Credentials({ text }) {
 
       <div className="credential-group">
         <div className="credential-group-heading">
-          <span className="credential-group-icon" aria-hidden="true">
-            <GraduationIcon size={18} strokeWidth={1.7} />
-          </span>
           <h4>{text.educationLabel}</h4>
         </div>
 
-        <div className="education-grid">
+        <div className="education-list">
           {text.education.map((item, index) => (
             <motion.article
-              className="education-card"
+              className="education-row"
               key={`${item.degree}-${item.years}`}
-              initial={{ y: 24, opacity: 0 }}
+              initial={{ y: 18, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.3), ease }}
+              transition={{ duration: 0.6, delay: Math.min(index * 0.05, 0.25), ease }}
             >
-              <span className="credential-mark" aria-hidden="true">{item.mark}</span>
-              <div className="education-card-copy">
-                <span className="credential-date">{item.years}</span>
+              <span className="credential-logo credential-logo-education">
+                <img src={item.logo} alt={item.logoAlt} loading="lazy" />
+              </span>
+              <span className="credential-date">{item.years}</span>
+              <div className="education-row-copy">
                 <h5>{item.degree}</h5>
                 <p>{item.institution}</p>
                 {item.note && <small>{item.note}</small>}
@@ -763,29 +857,28 @@ function Credentials({ text }) {
 
       <div className="credential-group credential-group-certifications">
         <div className="credential-group-heading">
-          <span className="credential-group-icon" aria-hidden="true">
-            <CertificateIcon size={18} strokeWidth={1.7} />
-          </span>
           <h4>{text.certificationsLabel}</h4>
         </div>
 
-        <div className="certification-grid">
+        <div className="certification-list">
           {text.certifications.map((item, index) => (
             <motion.article
-              className="certification-card"
+              className="certification-row"
               key={`${item.name}-${item.issued}`}
-              initial={{ y: 20, opacity: 0 }}
+              initial={{ y: 16, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.65, delay: Math.min(index * 0.05, 0.3), ease }}
+              transition={{ duration: 0.55, delay: Math.min(index * 0.04, 0.24), ease }}
             >
-              <div className="certification-card-top">
-                <span className="credential-mark credential-mark-small" aria-hidden="true">{item.mark}</span>
-                <span className="credential-date">{item.issued}</span>
+              <span className="credential-logo credential-logo-certification">
+                <img src={item.logo} alt={item.logoAlt} loading="lazy" />
+              </span>
+              <div className="certification-row-copy">
+                <h5>{item.name}</h5>
+                <p>{item.issuer}</p>
+                {item.status && <small>{item.status}</small>}
               </div>
-              <h5>{item.name}</h5>
-              <p>{item.issuer}</p>
-              {item.status && <small>{item.status}</small>}
+              <span className="credential-date">{item.issued}</span>
             </motion.article>
           ))}
         </div>
@@ -837,33 +930,88 @@ function Expertise({ text }) {
     <section className="expertise-section" id="expertise">
       <SectionHeader kicker={text.kicker} title={text.title} />
       <div className="expertise-grid">
-        {text.items.map((item, index) => {
-          const Icon = item.icon
-          return (
-            <motion.article
-              className="expertise-card"
-              key={item.title}
-              initial={{ y: 30, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.8, delay: index * 0.1, ease }}
-            >
-              <div className="card-topline">
-                <span className="card-icon">
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                </span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <ul>
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </motion.article>
-          )
-        })}
+        {text.items.map((item, index) => (
+          <motion.article
+            className="expertise-card"
+            key={item.title}
+            initial={{ y: 24, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: index * 0.08, ease }}
+          >
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul>
+              {item.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
       </div>
+    </section>
+  )
+}
+
+function Proof({ text }) {
+  return (
+    <section className="proof-section" id="proof">
+      <div className="proof-intro">
+        <SectionHeader kicker={text.kicker} title={text.title} inverted />
+        <motion.p
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.8, delay: 0.12, ease }}
+        >
+          {text.lead}
+        </motion.p>
+      </div>
+
+      <div className="proof-grid">
+        {text.projects.map((project, index) => (
+          <motion.article
+            className="proof-card"
+            key={project.title}
+            initial={{ y: 28, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: index * 0.08, ease }}
+          >
+            <a
+              className="proof-media"
+              href={project.image}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${text.view}: ${project.title}`}
+            >
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              <span className="proof-view">
+                {text.view}
+                <ArrowUpRightIcon size={16} aria-hidden="true" />
+              </span>
+            </a>
+            <div className="proof-card-copy">
+              <p className="proof-eyebrow">{project.eyebrow}</p>
+              <h3>{project.title}</h3>
+              <p className="proof-description">{project.description}</p>
+              <ul className="proof-tags" aria-label={project.title}>
+                {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <motion.p
+        className="proof-note"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, delay: 0.15 }}
+      >
+        {text.note}
+      </motion.p>
     </section>
   )
 }
@@ -884,16 +1032,15 @@ function Approach({ text }) {
       </div>
 
       <div className="steps-list">
-        {text.steps.map(([number, title, description], index) => (
+        {text.steps.map(([title, description], index) => (
           <motion.article
             className="step-row"
-            key={number}
-            initial={{ y: 24, opacity: 0 }}
+            key={title}
+            initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.45 }}
-            transition={{ duration: 0.7, delay: index * 0.08, ease }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.65, delay: index * 0.07, ease }}
           >
-            <span className="step-number">{number}</span>
             <h3>{title}</h3>
             <p>{description}</p>
           </motion.article>
@@ -904,30 +1051,105 @@ function Approach({ text }) {
 }
 
 function Contact({ text }) {
+  function handleSubmit(event) {
+    event.preventDefault()
+    const data = Object.fromEntries(new FormData(event.currentTarget))
+    const subject = `${text.form.subject}: ${data.topic}`
+    const body = [
+      `${text.form.name}: ${data.name}`,
+      `${text.form.email}: ${data.email}`,
+      `${text.form.company}: ${data.company || '-'}`,
+      `${text.form.topic}: ${data.topic}`,
+      '',
+      `${text.form.message}:`,
+      data.message,
+    ].join('\n')
+
+    window.location.href = `mailto:kontakt@gregcieslik.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
   return (
     <footer className="contact-section" id="contact">
       <motion.div
-        className="contact-inner"
+        className="contact-heading"
         initial={{ y: 30, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, ease }}
       >
         <p className="section-kicker">{text.kicker}</p>
         <h2>{text.title}</h2>
-        <p className="contact-copy">{text.body}</p>
-        <a
-          className="contact-cta"
-          href="https://www.linkedin.com/in/grzegorz-cie%C5%9Blik-57751590/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>{text.cta}</span>
-          <span className="contact-cta-icon">
-            <ArrowUpRightIcon size={22} aria-hidden="true" />
-          </span>
-        </a>
       </motion.div>
+
+      <div className="contact-layout">
+        <motion.div
+          className="contact-info"
+          initial={{ y: 24, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, delay: 0.08, ease }}
+        >
+          <p className="contact-copy">{text.body}</p>
+          <a className="contact-cta" href="mailto:kontakt@gregcieslik.pl">
+            <span>{text.cta}</span>
+            <span className="contact-cta-icon">
+              <ArrowUpRightIcon size={22} aria-hidden="true" />
+            </span>
+          </a>
+        </motion.div>
+
+        <motion.form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.9, delay: 0.12, ease }}
+        >
+          <div className="form-grid">
+            <label>
+              <span>{text.form.name}</span>
+              <input type="text" name="name" required maxLength="120" autoComplete="name" />
+            </label>
+            <label>
+              <span>{text.form.email}</span>
+              <input type="email" name="email" required maxLength="160" autoComplete="email" />
+            </label>
+            <label>
+              <span>{text.form.company}</span>
+              <input type="text" name="company" maxLength="160" autoComplete="organization" />
+            </label>
+            <label>
+              <span>{text.form.topic}</span>
+              <select name="topic" defaultValue={text.form.topics[0]}>
+                {text.form.topics.map((topic) => (
+                  <option key={topic} value={topic}>{topic}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label className="form-message">
+            <span>{text.form.message}</span>
+            <textarea
+              name="message"
+              required
+              minLength="20"
+              maxLength="3000"
+              rows="6"
+              placeholder={text.form.messagePlaceholder}
+            />
+          </label>
+
+          <div className="form-footer">
+            <button type="submit">
+              {text.form.submit}
+              <ArrowUpRightIcon size={18} aria-hidden="true" />
+            </button>
+            <p className="mailto-note">{text.form.note}</p>
+          </div>
+        </motion.form>
+      </div>
 
       <div className="footer-meta">
         <span>© {new Date().getFullYear()} {text.copyright}</span>
@@ -956,6 +1178,17 @@ export default function App() {
   }, [language, text.meta.description, text.meta.title])
 
   useEffect(() => {
+    if (!menuOpen) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
+
+  useEffect(() => {
     document.body.classList.toggle('menu-is-open', menuOpen)
     return () => document.body.classList.remove('menu-is-open')
   }, [menuOpen])
@@ -981,6 +1214,7 @@ export default function App() {
           <Hero text={text.hero} />
           <About text={text.intro} />
           <Expertise text={text.expertise} />
+          <Proof text={text.proof} />
           <Approach text={text.approach} />
           <Contact text={text.contact} />
         </motion.div>
