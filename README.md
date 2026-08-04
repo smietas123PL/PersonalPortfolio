@@ -1,15 +1,23 @@
-# Grzegorz Cieślik — personal portfolio
+# Grzegorz Cieślik Portfolio 2.6.0
 
-Dwujęzyczne portfolio PL/EN zbudowane w React 19, Vite, Motion i plain CSS. Projekt jest przygotowany do wdrożenia na Vercel, wykorzystuje lokalny film w hero oraz formularz kontaktowy obsługiwany przez funkcję serverless.
+Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Projekt jest przygotowany do wdrożenia na Vercel i podłączenia domeny `www.gregcieslik.pl`.
+
+## Najważniejsze adresy
+
+- `/pl/` - wersja polska
+- `/en/` - wersja angielska
+- `/` - przekierowanie do `/pl/`
+
+Każda wersja językowa ma osobny canonical, `hreflang`, metadane Open Graph, Twitter Card oraz dane strukturalne `ProfilePage` i `Person`.
 
 ## Uruchomienie lokalne
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Build produkcyjny
+Build produkcyjny:
 
 ```bash
 npm run build
@@ -18,59 +26,33 @@ npm run preview
 
 ## Wdrożenie na Vercel
 
-1. Umieść projekt w repozytorium GitHub, GitLab lub Bitbucket.
-2. Zaimportuj repozytorium w Vercel.
-3. Vercel wykryje Vite; ustawienia są też zapisane w `vercel.json`.
-4. Skonfiguruj zmienne środowiskowe formularza kontaktowego.
-5. Uruchom deploy.
+1. Zaimportuj repozytorium lub prześlij zawartość paczki do nowego projektu Vercel.
+2. Framework powinien zostać wykryty jako Vite.
+3. Build Command: `npm run build`.
+4. Output Directory: `dist`.
+5. Dodaj domeny `gregcieslik.pl` i `www.gregcieslik.pl` w ustawieniach projektu.
+6. Ustaw `www.gregcieslik.pl` jako domenę główną.
+7. Skopiuj rekordy DNS pokazane przez Vercel do panelu DNS w nazwa.pl.
 
-Możesz też wdrożyć projekt z katalogu lokalnego:
+Nie wpisuj rekordów DNS na podstawie przykładu. Użyj dokładnie wartości wygenerowanych dla projektu przez Vercel.
 
-```bash
-npx vercel
-```
+## Kontakt
 
-## Formularz kontaktowy
+Sekcja kontaktowa nie udaje formularza serwerowego. Udostępnia adres `kontakt@gregcieslik.pl`, przycisk kopiowania i bezpośredni link do LinkedIn.
 
-Formularz wysyła dane do `api/contact.js`, a funkcja przekazuje wiadomość przez Resend. W Vercel ustaw:
+## Struktura
 
 ```text
-RESEND_API_KEY=re_...
-CONTACT_EMAIL=adres-docelowy@example.com
-CONTACT_FROM=Portfolio <kontakt@twoja-domena.pl>
+src/
+  components/
+  sections/
+  assets/
+  App.jsx
+  content.js
+  icons.jsx
+  main.jsx
+  styles.css
+pl/index.html
+en/index.html
+public/
 ```
-
-`CONTACT_FROM` jest opcjonalne. Domena nadawcy musi być zweryfikowana w Resend. Bez `RESEND_API_KEY` i `CONTACT_EMAIL` formularz pokaże komunikat błędu i pozostawi dostępny kontakt przez LinkedIn.
-
-## Personalizacja
-
-- Treści PL i EN znajdują się w obiekcie `copy` w `src/App.jsx`.
-- Link LinkedIn jest użyty w nawigacji i sekcji kontaktowej.
-- Film znajduje się w `src/assets/hero-video.mp4`.
-- Logotypy znajdują się w `src/assets/logos`.
-- Kolory, układ i breakpointy znajdują się w `src/styles.css`.
-
-## Aktualizacja 2.3.0
-
-- skrócono sekcję edukacji i certyfikatów do kompaktowych list,
-- dodano lokalne logotypy uczelni, szkoły oraz organizacji certyfikujących,
-- usunięto ikony oraz numerację z sekcji kompetencji i podejścia,
-- zmniejszono karty kompetencji i uporządkowano ich animacje hover,
-- rozszerzono opisy etapów wdrożenia,
-- dodano justowanie i dzielenie wyrazów tam, gdzie poprawia to czytelność,
-- tytuły sekcji „O mnie” i „Kontakt” pozostają w jednej linii na szerokich ekranach,
-- dodano dwujęzyczny formularz kontaktowy z walidacją i obsługą przez Vercel Function + Resend.
-
-## Logotypy i znaki towarowe
-
-Logotypy są używane wyłącznie identyfikacyjnie przy wpisach dotyczących ukończonej edukacji i certyfikacji. Przed publikacją komercyjną warto zweryfikować aktualne wytyczne właścicieli znaków, w szczególności zasady używania znaku Politechniki Wrocławskiej.
-
-## Dowody wdrożeniowe
-
-Wersja 2.5.0 dodaje dwujęzyczną sekcję z trzema lokalnymi materiałami projektowymi:
-
-- PreSense — plan wdrożeniowy 2027,
-- AI Agents Team — website building,
-- Finance dashboard.
-
-Miniatury są zoptymalizowane do formatu WebP, a kliknięcie otwiera materiał w pełnej rozdzielczości.

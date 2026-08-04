@@ -1,0 +1,154 @@
+import { motion } from 'motion/react'
+import { SectionHeader } from '../components/SectionHeader'
+
+const ease = [0.16, 1, 0.3, 1]
+
+function EducationRows({ items, startIndex = 0 }) {
+  return (
+    <div className="credential-list education-list">
+      {items.map((item, index) => (
+        <motion.article
+          className="credential-row education-row"
+          key={`${item.degree}-${item.years}`}
+          initial={{ y: 14, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
+        >
+          <span className="credential-logo">
+            <img src={item.logo} alt={item.logoAlt} loading="lazy" />
+          </span>
+          <span className="credential-date">{item.years}</span>
+          <div className="credential-copy">
+            <h5>{item.degree}</h5>
+            <p>{item.institution}</p>
+            {item.note && <small>{item.note}</small>}
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  )
+}
+
+function CertificationRows({ items, startIndex = 0 }) {
+  return (
+    <div className="credential-list certification-list">
+      {items.map((item, index) => (
+        <motion.article
+          className="credential-row certification-row"
+          key={`${item.name}-${item.issued}`}
+          initial={{ y: 14, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
+        >
+          <span className="credential-logo">
+            <img src={item.logo} alt={item.logoAlt} loading="lazy" />
+          </span>
+          <div className="credential-copy">
+            <h5>{item.name}</h5>
+            <p>{item.issuer}</p>
+            {item.status && <small>{item.status}</small>}
+          </div>
+          <span className="credential-date">{item.issued}</span>
+        </motion.article>
+      ))}
+    </div>
+  )
+}
+
+function Credentials({ text }) {
+  const featuredEducation = text.education.slice(0, text.featuredEducationCount)
+  const additionalEducation = text.education.slice(text.featuredEducationCount)
+  const featuredCertifications = text.certifications.slice(0, text.featuredCertificationCount)
+  const additionalCertifications = text.certifications.slice(text.featuredCertificationCount)
+
+  return (
+    <div className="credentials-block">
+      <motion.div
+        className="credentials-header"
+        initial={{ y: 24, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease }}
+      >
+        <p className="credentials-kicker">{text.kicker}</p>
+        <h3>{text.title}</h3>
+        <p className="credentials-lead">{text.lead}</p>
+      </motion.div>
+
+      <div className="credential-columns">
+        <section className="credential-group" aria-labelledby="education-heading">
+          <h4 id="education-heading">{text.educationLabel}</h4>
+          <EducationRows items={featuredEducation} />
+        </section>
+
+        <section className="credential-group" aria-labelledby="certifications-heading">
+          <h4 id="certifications-heading">{text.certificationsLabel}</h4>
+          <CertificationRows items={featuredCertifications} />
+        </section>
+      </div>
+
+      {(additionalEducation.length > 0 || additionalCertifications.length > 0) && (
+        <details className="credentials-history">
+          <summary>
+            <span className="summary-closed">{text.historySummary}</span>
+            <span className="summary-open">{text.historyClose}</span>
+          </summary>
+          <div className="credentials-history-content">
+            {additionalEducation.length > 0 && (
+              <section className="credential-group" aria-labelledby="history-education-heading">
+                <h4 id="history-education-heading">{text.historyEducation}</h4>
+                <EducationRows items={additionalEducation} startIndex={text.featuredEducationCount} />
+              </section>
+            )}
+            {additionalCertifications.length > 0 && (
+              <section className="credential-group" aria-labelledby="history-certifications-heading">
+                <h4 id="history-certifications-heading">{text.historyCertifications}</h4>
+                <CertificationRows items={additionalCertifications} startIndex={text.featuredCertificationCount} />
+              </section>
+            )}
+          </div>
+        </details>
+      )}
+    </div>
+  )
+}
+
+export function About({ text }) {
+  return (
+    <section className="about-section" id="about">
+      <SectionHeader kicker={text.kicker} title={text.title} inverted />
+      <div className="about-grid">
+        <motion.div
+          className="about-copy"
+          initial={{ y: 24, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.8, delay: 0.1, ease }}
+        >
+          <p>{text.body}</p>
+          <blockquote>{text.quote}</blockquote>
+        </motion.div>
+
+        <div className="fact-list">
+          {text.facts.map(([label, value], index) => (
+            <motion.div
+              className="fact-row"
+              key={label}
+              initial={{ x: 20, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.65, delay: index * 0.08, ease }}
+            >
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <Credentials text={text.credentials} />
+    </section>
+  )
+}
