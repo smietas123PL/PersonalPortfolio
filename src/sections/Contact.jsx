@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowUpRightIcon, CheckIcon, CopyIcon, LinkedInIcon } from '../icons'
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, LinkedInIcon, MailIcon } from '../icons'
 import { EMAIL, LINKEDIN_URL } from '../content'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -54,7 +54,11 @@ export function Contact({ text }) {
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
           <div className="contact-actions">
-            <button type="button" className="contact-button contact-button-primary" onClick={copyEmail}>
+            <a className="contact-button contact-button-primary" href={`mailto:${EMAIL}`}>
+              <MailIcon size={17} aria-hidden="true" />
+              {text.write}
+            </a>
+            <button type="button" className="contact-button" onClick={copyEmail}>
               {copied ? <CheckIcon size={17} aria-hidden="true" /> : <CopyIcon size={17} aria-hidden="true" />}
               {copied ? text.copied : text.copy}
             </button>

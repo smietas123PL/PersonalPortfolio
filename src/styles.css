@@ -12,7 +12,7 @@
   --page-max: 1500px;
   --border: rgba(0, 0, 0, 0.14);
   --muted: #4f4f4f;
-  --dark-muted: #c2c2c2;
+  --dark-muted: #d0d0d0;
 }
 
 * {
@@ -216,7 +216,7 @@ footer {
   color: #fff;
   background: #000;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
 }
@@ -323,8 +323,8 @@ footer {
 }
 
 .video-wrap {
-  width: 80%;
-  height: 80%;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -332,18 +332,18 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 46%;
-  filter: brightness(1.08) contrast(0.9) saturate(0.88);
-  transform: scale(1.035);
+  object-position: 50% 48%;
+  filter: brightness(1.02) contrast(0.94) saturate(0.86);
+  transform: scale(1.015);
 }
 
 .video-wash {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.48) 52%, rgba(255, 255, 255, 0.08) 74%, transparent 88%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, transparent 36%),
-    linear-gradient(to top, #fff 0%, rgba(255, 255, 255, 0.96) 20%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.08) 70%, transparent 82%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.96) 42%, rgba(255, 255, 255, 0.78) 66%, rgba(255, 255, 255, 0.28) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0%, transparent 34%),
+    linear-gradient(to top, #fff 0%, rgba(255, 255, 255, 0.98) 22%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.2) 76%, transparent 91%);
   pointer-events: none;
 }
 
@@ -413,7 +413,7 @@ footer {
   gap: 9px;
   padding: 0 20px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: transform 220ms var(--ease-out-expo), background-color 220ms ease, color 220ms ease;
 }
@@ -480,16 +480,16 @@ footer {
 .proof-eyebrow {
   margin: 0 0 24px;
   color: #505050;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .section-header.is-inverted .section-kicker,
 .contact-section .section-kicker,
 .proof-section .section-kicker {
-  color: #bdbdbd;
+  color: #d0d0d0;
 }
 
 .section-header h2,
@@ -554,15 +554,15 @@ footer {
 }
 
 .fact-row span {
-  color: #bdbdbd;
-  font-size: 13px;
+  color: #d0d0d0;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .fact-row strong {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
 }
 
@@ -581,7 +581,7 @@ footer {
 
 .credentials-kicker {
   margin-bottom: 0;
-  color: #bdbdbd;
+  color: #d0d0d0;
 }
 
 .credentials-header h3 {
@@ -600,17 +600,22 @@ footer {
   line-height: 1.65;
 }
 
-.credential-columns,
-.credentials-history-content {
+.credential-columns {
   display: grid;
   gap: 42px;
   margin-top: 42px;
 }
 
+.credentials-history-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
 .credential-group h4 {
   margin: 0 0 14px;
-  color: #bcbcbc;
-  font-size: 13px;
+  color: #cecece;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -661,8 +666,8 @@ footer {
 }
 
 .credential-date {
-  color: #bcbcbc;
-  font-size: 13px;
+  color: #cecece;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -672,28 +677,28 @@ footer {
 
 .credential-copy h5 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
 }
 
 .credential-copy p {
   margin: 5px 0 0;
-  color: #c5c5c5;
-  font-size: 13px;
+  color: #d2d2d2;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 .credential-copy small {
   display: block;
   margin-top: 7px;
-  color: #b4b4b4;
-  font-size: 13px;
+  color: #c7c7c7;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 .credentials-history {
-  margin-top: 28px;
+  margin: 0;
   border-top: 1px solid #343434;
 }
 
@@ -707,7 +712,7 @@ footer {
   border-radius: 999px;
   cursor: pointer;
   list-style: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -719,6 +724,10 @@ footer {
 .credentials-history summary:hover {
   color: #000;
   background: #fff;
+}
+
+.credentials-history-section {
+  margin-top: 24px;
 }
 
 .summary-open {
@@ -769,9 +778,9 @@ footer {
 .expertise-card > p {
   max-width: 560px;
   margin: 28px 0 0;
-  color: #444;
-  font-size: 16px;
-  line-height: 1.65;
+  color: #303030;
+  font-size: 17px;
+  line-height: 1.68;
 }
 
 .expertise-card ul,
@@ -790,7 +799,7 @@ footer {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.65);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -808,8 +817,8 @@ footer {
 .proof-intro > p {
   max-width: 680px;
   margin: 0;
-  color: #c8c8c8;
-  font-size: 16px;
+  color: #d4d4d4;
+  font-size: 17px;
   line-height: 1.65;
 }
 
@@ -889,8 +898,8 @@ footer {
 
 .proof-description {
   margin: 18px 0 0;
-  color: #d0d0d0;
-  font-size: 15px;
+  color: #d8d8d8;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -907,8 +916,8 @@ footer {
 .proof-note {
   max-width: 760px;
   margin: 30px 0 0;
-  color: #bcbcbc;
-  font-size: 13px;
+  color: #cecece;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -921,9 +930,9 @@ footer {
 .approach-intro > p {
   max-width: 650px;
   margin: 0;
-  color: #444;
-  font-size: 16px;
-  line-height: 1.65;
+  color: #303030;
+  font-size: 17px;
+  line-height: 1.68;
 }
 
 .steps-list {
@@ -948,9 +957,9 @@ footer {
 .step-row p {
   max-width: 720px;
   margin: 0;
-  color: #444;
-  font-size: 16px;
-  line-height: 1.65;
+  color: #303030;
+  font-size: 17px;
+  line-height: 1.68;
 }
 
 /* Contact */
@@ -982,8 +991,8 @@ footer {
 .contact-copy {
   max-width: 720px;
   margin: 0;
-  color: #d0d0d0;
-  font-size: 17px;
+  color: #dddddd;
+  font-size: 18px;
   line-height: 1.65;
 }
 
@@ -996,8 +1005,8 @@ footer {
 }
 
 .contact-email-row span {
-  color: #bdbdbd;
-  font-size: 13px;
+  color: #d0d0d0;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1035,7 +1044,7 @@ footer {
   color: #fff;
   background: transparent;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: transform 220ms var(--ease-out-expo), background-color 220ms ease, color 220ms ease;
 }
@@ -1065,14 +1074,78 @@ footer {
   margin-top: 70px;
   padding-top: 22px;
   border-top: 1px solid #333;
-  color: #bcbcbc;
-  font-size: 13px;
+  color: #cecece;
+  font-size: 14px;
 }
 
 @media (max-width: 599px) {
   .fact-row {
     grid-template-columns: 1fr;
     gap: 7px;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand-name-mobile,
+  .hero-eyebrow,
+  .button,
+  .menu-pill,
+  .language-switch a,
+  .menu-close,
+  .menu-linkedin,
+  .scroll-note,
+  .section-kicker,
+  .credentials-kicker,
+  .proof-eyebrow,
+  .credential-group h4,
+  .credential-date,
+  .credential-copy p,
+  .credential-copy small,
+  .credentials-history summary,
+  .expertise-card li,
+  .proof-tags li,
+  .proof-view,
+  .proof-note,
+  .contact-email-row span,
+  .contact-button,
+  .footer-meta {
+    font-size: 14px;
+  }
+
+  .hero-lead,
+  .credentials-lead,
+  .expertise-card > p,
+  .proof-intro > p,
+  .proof-description,
+  .approach-intro > p,
+  .step-row p,
+  .contact-copy {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .credential-copy h5 {
+    font-size: 16px;
+  }
+
+  .fact-row strong {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .credential-row {
+    min-height: 98px;
+  }
+
+  .step-row {
+    gap: 12px;
+    padding: 28px 0;
+  }
+
+  .contact-button {
+    min-height: 50px;
+    padding-right: 20px;
+    padding-left: 20px;
   }
 }
 
@@ -1097,9 +1170,13 @@ footer {
     font-size: clamp(4rem, 9vw, 7.6rem);
   }
 
-  .credential-columns,
-  .credentials-history-content {
+  .credential-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credentials-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 
   .expertise-card {

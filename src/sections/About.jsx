@@ -57,6 +57,21 @@ function CertificationRows({ items, startIndex = 0 }) {
   )
 }
 
+function HistoryDetails({ className, summary, close, heading, children }) {
+  return (
+    <details className={`credentials-history ${className}`}>
+      <summary>
+        <span className="summary-closed">{summary}</span>
+        <span className="summary-open">{close}</span>
+      </summary>
+      <section className="credential-group credentials-history-section">
+        <h4>{heading}</h4>
+        {children}
+      </section>
+    </details>
+  )
+}
+
 function Credentials({ text }) {
   const featuredEducation = text.education.slice(0, text.featuredEducationCount)
   const additionalEducation = text.education.slice(text.featuredEducationCount)
@@ -89,28 +104,32 @@ function Credentials({ text }) {
         </section>
       </div>
 
-      {(additionalEducation.length > 0 || additionalCertifications.length > 0) && (
-        <details className="credentials-history">
-          <summary>
-            <span className="summary-closed">{text.historySummary}</span>
-            <span className="summary-open">{text.historyClose}</span>
-          </summary>
-          <div className="credentials-history-content">
-            {additionalEducation.length > 0 && (
-              <section className="credential-group" aria-labelledby="history-education-heading">
-                <h4 id="history-education-heading">{text.historyEducation}</h4>
-                <EducationRows items={additionalEducation} startIndex={text.featuredEducationCount} />
-              </section>
-            )}
-            {additionalCertifications.length > 0 && (
-              <section className="credential-group" aria-labelledby="history-certifications-heading">
-                <h4 id="history-certifications-heading">{text.historyCertifications}</h4>
-                <CertificationRows items={additionalCertifications} startIndex={text.featuredCertificationCount} />
-              </section>
-            )}
-          </div>
-        </details>
-      )}
+      <div className="credentials-history-grid">
+        {additionalEducation.length > 0 && (
+          <HistoryDetails
+            className="education-history"
+            summary={text.educationHistorySummary}
+            close={text.educationHistoryClose}
+            heading={text.historyEducation}
+          >
+            <EducationRows items={additionalEducation} startIndex={text.featuredEducationCount} />
+          </HistoryDetails>
+        )}
+
+        {additionalCertifications.length > 0 && (
+          <HistoryDetails
+            className="certification-history"
+            summary={text.certificationHistorySummary}
+            close={text.certificationHistoryClose}
+            heading={text.historyCertifications}
+          >
+            <CertificationRows
+              items={additionalCertifications}
+              startIndex={text.featuredCertificationCount}
+            />
+          </HistoryDetails>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-# Grzegorz Cieślik Portfolio 2.7.0
+# Grzegorz Cieślik Portfolio 2.8.0
 
 Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Projekt jest przygotowany do wdrożenia na Vercel i podłączenia domeny `www.gregcieslik.pl`.
 
@@ -38,7 +38,7 @@ Nie wpisuj rekordów DNS na podstawie przykładu. Użyj dokładnie wartości wyg
 
 ## Kontakt
 
-Sekcja kontaktowa nie udaje formularza serwerowego. Udostępnia adres `kontakt@gregcieslik.pl`, przycisk kopiowania i bezpośredni link do LinkedIn.
+Sekcja kontaktowa udostępnia główną akcję „Napisz e-mail”, przycisk kopiowania adresu oraz bezpośredni link do LinkedIn.
 
 ## Struktura
 
@@ -58,10 +58,11 @@ public/
 ```
 
 
-## Zmiany 2.7.0
+## Zmiany 2.8.0
 
-- Wzmocniony kontrast, gradient i kadrowanie filmu w hero.
-- Hero komunikuje skalę: globalny oddział IT zatrudniający 150 osób.
-- Sekcja O mnie pokazuje 17+ lat doświadczenia, skalę zespołu i globalny zakres działania.
-- Usunięte dodatkowe tagi i link pomocniczy z pierwszego ekranu.
-- Zwiększona czytelność drobnych tekstów i kontrastów.
+- Zwiększone najmniejsze teksty i kontrast opisów, szczególnie na urządzeniach mobilnych.
+- Dodany osobny pionowy film i poster hero dla ekranów do 767 px.
+- Historia wykształcenia i historia certyfikatów mają osobne rozwijane sekcje.
+- Główna akcja kontaktowa prowadzi bezpośrednio do wiadomości e-mail.
+- Przycisk kopiowania adresu pozostaje akcją pomocniczą.
+- Archiwum wydania jest weryfikowane po ponownym rozpakowaniu.
