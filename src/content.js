@@ -35,12 +35,10 @@ export const copy = {
       eyebrow: 'Grzegorz Cieślik · Managing IT Director',
       title: ['Automatyzacja i AI,', 'które działają w biznesie.'],
       lead:
-        'Kieruję organizacjami IT i pomagam firmom przechodzić od złożonego problemu do bezpiecznego, mierzalnego wdrożenia AI i automatyzacji.',
+        'Kieruję globalnie działającym oddziałem IT zatrudniającym 150 osób. Pomagam firmom przechodzić od złożonego problemu do bezpiecznego, mierzalnego wdrożenia AI i automatyzacji.',
       primary: 'Porozmawiajmy',
       secondary: 'LinkedIn',
-      tertiary: 'Poznaj moje podejście',
       scroll: 'Przewiń, aby poznać więcej',
-      tags: ['AI Delivery', 'Automation', 'Leadership'],
     },
     intro: {
       kicker: 'O mnie',
@@ -51,8 +49,9 @@ export const copy = {
         'Technologia ma wartość dopiero wtedy, gdy upraszcza pracę, poprawia decyzje i zostaje przyjęta przez ludzi.',
       facts: [
         ['Rola', 'Managing IT Director'],
-        ['Specjalizacja', 'AI, automatyzacja, transformacja'],
-        ['Sposób pracy', 'Transparentne przywództwo i delivery'],
+        ['Doświadczenie', '17+ lat doświadczenia zawodowego'],
+        ['Skala', 'Oddział IT zatrudniający 150 osób'],
+        ['Zasięg', 'Globalna organizacja i współpraca międzynarodowa'],
       ],
       credentials: {
         kicker: 'Rozwój zawodowy',
@@ -282,12 +281,10 @@ export const copy = {
       eyebrow: 'Grzegorz Cieślik · Managing IT Director',
       title: ['Automation and AI', 'that work in business.'],
       lead:
-        'I lead IT organisations and help companies move from a complex problem to a safe, measurable AI and automation deployment.',
+        'I lead a globally operating IT hub of 150 people and help organisations move from complex problems to secure, measurable AI and automation deployments.',
       primary: 'Let us talk',
       secondary: 'LinkedIn',
-      tertiary: 'Explore my approach',
       scroll: 'Scroll to learn more',
-      tags: ['AI Delivery', 'Automation', 'Leadership'],
     },
     intro: {
       kicker: 'About',
@@ -298,8 +295,9 @@ export const copy = {
         'Technology creates value only when it simplifies work, improves decisions and is adopted by people.',
       facts: [
         ['Role', 'Managing IT Director'],
-        ['Focus', 'AI, automation, transformation'],
-        ['Working style', 'Transparent leadership and delivery'],
+        ['Experience', '17+ years of professional experience'],
+        ['Scale', 'An IT hub of 150 people'],
+        ['Reach', 'Global organisation and international collaboration'],
       ],
       credentials: {
         kicker: 'Professional development',

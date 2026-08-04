@@ -59,16 +59,6 @@ export function Hero({ text }) {
             </a>
           </motion.div>
 
-          <motion.a
-            className="hero-tertiary"
-            href="#approach"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.15, duration: 0.7 }}
-          >
-            {text.tertiary}
-            <ArrowDownIcon size={13} aria-hidden="true" />
-          </motion.a>
         </div>
 
         <div className="hero-bottom">
@@ -76,9 +66,6 @@ export function Hero({ text }) {
             <ArrowDownIcon size={14} aria-hidden="true" />
             {text.scroll}
           </span>
-          <div className="hero-tags" aria-label="Portfolio tags">
-            {text.tags.map((tag) => <span key={tag}>{tag}</span>)}
-          </div>
         </div>
       </motion.div>
     </section>

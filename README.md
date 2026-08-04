@@ -1,4 +1,4 @@
-# Grzegorz Cieślik Portfolio 2.6.0
+# Grzegorz Cieślik Portfolio 2.7.0
 
 Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Projekt jest przygotowany do wdrożenia na Vercel i podłączenia domeny `www.gregcieslik.pl`.
 
@@ -13,7 +13,7 @@ Każda wersja językowa ma osobny canonical, `hreflang`, metadane Open Graph, Tw
 ## Uruchomienie lokalne
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
@@ -56,3 +56,12 @@ pl/index.html
 en/index.html
 public/
 ```
+
+
+## Zmiany 2.7.0
+
+- Wzmocniony kontrast, gradient i kadrowanie filmu w hero.
+- Hero komunikuje skalę: globalny oddział IT zatrudniający 150 osób.
+- Sekcja O mnie pokazuje 17+ lat doświadczenia, skalę zespołu i globalny zakres działania.
+- Usunięte dodatkowe tagi i link pomocniczy z pierwszego ekranu.
+- Zwiększona czytelność drobnych tekstów i kontrastów.
