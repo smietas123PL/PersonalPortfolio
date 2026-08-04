@@ -48,3 +48,13 @@ Ikona LinkedIn jest osadzona jako lokalny komponent SVG. Eliminuje to błąd pro
 - Hero ma pogrubioną typografię.
 - Nagłówki sekcji i karty nie używają numeracji.
 - Karty kompetencji mają nowe ikony oraz subtelne animacje hover.
+
+
+## Aktualizacja 2.2.0
+
+- Sekcja „O mnie” została rozbudowana o edukację, ukończone programy i historię certyfikacji.
+- Dodano Executive MBA, studia menadżerskie, program Team Leader, wykształcenie teleinformatyczne i techniczne.
+- Dodano osiem certyfikatów i kwalifikacji wraz z instytucjami wydającymi oraz rokiem uzyskania.
+- Poświadczenia, których ważność zakończyła się w 2025 roku, są wyraźnie oznaczone jako historyczne.
+- Karty edukacji i certyfikatów mają subtelne animacje hover oraz responsywny układ.
+- Zamiast nieautoryzowanych logotypów zastosowano neutralne monogramy instytucji i organizacji.

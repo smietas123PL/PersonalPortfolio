@@ -48,6 +48,106 @@ const copy = {
         ['Specjalizacja', 'AI, automatyzacja, transformacja'],
         ['Sposób pracy', 'Transparentne przywództwo i delivery'],
       ],
+      credentials: {
+        kicker: 'Rozwój zawodowy',
+        title: 'Edukacja, kursy i certyfikaty.',
+        lead:
+          'Łączę techniczne wykształcenie z zarządzaniem, delivery i metodykami prowadzenia zmiany. Poniżej znajdują się ukończone programy oraz historia certyfikacji.',
+        educationLabel: 'Wykształcenie i programy',
+        certificationsLabel: 'Certyfikaty i kwalifikacje',
+        education: [
+          {
+            years: '2022–2024',
+            mark: 'UEW',
+            degree: 'Executive Master of Business Administration',
+            institution: 'Uniwersytet Ekonomiczny we Wrocławiu',
+            note:
+              '1. miejsce w polskiej ścieżce oraz Nagroda Specjalna Dyrektora Programu EMBA. Blisko 700 godzin i 21 bloków tematycznych.',
+          },
+          {
+            years: '2019–2020',
+            mark: 'WSB',
+            degree: 'Studia podyplomowe — Studia Menadżerskie',
+            institution: 'Uniwersytet WSB Merito Wrocław',
+          },
+          {
+            years: '2017–2018',
+            mark: 'PWr',
+            degree: 'Studia podyplomowe — Team Leader / Kierownik Zespołu',
+            institution: 'Politechnika Wrocławska',
+          },
+          {
+            years: '2014–2015',
+            mark: 'PWr',
+            degree: 'Magister — Teleinformatyka',
+            institution: 'Politechnika Wrocławska',
+          },
+          {
+            years: '2010–2014',
+            mark: 'PWr',
+            degree: 'Inżynier — Teleinformatyka',
+            institution: 'Politechnika Wrocławska',
+          },
+          {
+            years: '2006–2010',
+            mark: 'T6',
+            degree: 'Technik informatyk',
+            institution: 'Technikum nr 6 w Świdnicy',
+          },
+        ],
+        certifications: [
+          {
+            mark: 'P2',
+            name: 'PRINCE2 Agile® Practitioner',
+            issuer: 'PeopleCert',
+            issued: '2022',
+            status: 'Ważność poświadczenia zakończona w 2025',
+          },
+          {
+            mark: 'P2',
+            name: 'PRINCE2 Agile® Foundation',
+            issuer: 'PeopleCert',
+            issued: '2022',
+          },
+          {
+            mark: 'SM',
+            name: 'Scrum Master Certified (SMC)',
+            issuer: 'SCRUMstudy',
+            issued: '2022',
+            status: 'Ważność poświadczenia zakończona w 2025',
+          },
+          {
+            mark: 'AP',
+            name: 'AgilePM® Foundation',
+            issuer: 'APMG International',
+            issued: '2021',
+          },
+          {
+            mark: 'AB',
+            name: 'AgileBA® Foundation',
+            issuer: 'APMG International',
+            issued: '2019',
+          },
+          {
+            mark: 'P2',
+            name: 'PRINCE2® Foundation',
+            issuer: 'AXELOS Global Best Practice',
+            issued: '2017',
+          },
+          {
+            mark: 'IT',
+            name: 'ITIL® Foundation v3',
+            issuer: 'AXELOS Global Best Practice',
+            issued: '2014',
+          },
+          {
+            mark: 'IT',
+            name: 'Dyplom potwierdzający kwalifikacje zawodowe',
+            issuer: 'Centralna Komisja Egzaminacyjna',
+            issued: '2010',
+          },
+        ],
+      },
     },
     expertise: {
       kicker: 'Obszar działania',
@@ -141,6 +241,106 @@ const copy = {
         ['Focus', 'AI, automation, transformation'],
         ['Working style', 'Transparent leadership and delivery'],
       ],
+      credentials: {
+        kicker: 'Professional development',
+        title: 'Education, programmes and certifications.',
+        lead:
+          'I combine a technical foundation with management, delivery and structured change methods. Below are completed programmes and my certification history.',
+        educationLabel: 'Education and programmes',
+        certificationsLabel: 'Certifications and qualifications',
+        education: [
+          {
+            years: '2022–2024',
+            mark: 'UEW',
+            degree: 'Executive Master of Business Administration',
+            institution: 'Wrocław University of Economics and Business',
+            note:
+              'First place in the Polish track and the Executive MBA Programme Director’s Special Award. Nearly 700 teaching hours across 21 modules.',
+          },
+          {
+            years: '2019–2020',
+            mark: 'WSB',
+            degree: 'Postgraduate Managerial Studies',
+            institution: 'WSB Merito University in Wrocław',
+          },
+          {
+            years: '2017–2018',
+            mark: 'PWr',
+            degree: 'Postgraduate Team Leader / Team Manager programme',
+            institution: 'Wrocław University of Science and Technology',
+          },
+          {
+            years: '2014–2015',
+            mark: 'PWr',
+            degree: 'Master’s degree — Teleinformatics',
+            institution: 'Wrocław University of Science and Technology',
+          },
+          {
+            years: '2010–2014',
+            mark: 'PWr',
+            degree: 'Engineer’s degree — Teleinformatics',
+            institution: 'Wrocław University of Science and Technology',
+          },
+          {
+            years: '2006–2010',
+            mark: 'T6',
+            degree: 'IT Technician',
+            institution: 'Technical School No. 6 in Świdnica',
+          },
+        ],
+        certifications: [
+          {
+            mark: 'P2',
+            name: 'PRINCE2 Agile® Practitioner',
+            issuer: 'PeopleCert',
+            issued: '2022',
+            status: 'Credential validity ended in 2025',
+          },
+          {
+            mark: 'P2',
+            name: 'PRINCE2 Agile® Foundation',
+            issuer: 'PeopleCert',
+            issued: '2022',
+          },
+          {
+            mark: 'SM',
+            name: 'Scrum Master Certified (SMC)',
+            issuer: 'SCRUMstudy',
+            issued: '2022',
+            status: 'Credential validity ended in 2025',
+          },
+          {
+            mark: 'AP',
+            name: 'AgilePM® Foundation',
+            issuer: 'APMG International',
+            issued: '2021',
+          },
+          {
+            mark: 'AB',
+            name: 'AgileBA® Foundation',
+            issuer: 'APMG International',
+            issued: '2019',
+          },
+          {
+            mark: 'P2',
+            name: 'PRINCE2® Foundation',
+            issuer: 'AXELOS Global Best Practice',
+            issued: '2017',
+          },
+          {
+            mark: 'IT',
+            name: 'ITIL® Foundation v3',
+            issuer: 'AXELOS Global Best Practice',
+            issued: '2014',
+          },
+          {
+            mark: 'IT',
+            name: 'Vocational qualification diploma',
+            issuer: 'Central Examination Commission',
+            issued: '2010',
+          },
+        ],
+      },
     },
     expertise: {
       kicker: 'Expertise',
@@ -261,6 +461,24 @@ function TransformationIcon(props) {
     <IconBase {...props}>
       <path d="M4 20V9l8-5 8 5v11M8 20v-5h8v5M8 10h.01M12 10h.01M16 10h.01" />
       <path d="M3 20h18" />
+    </IconBase>
+  )
+}
+
+function GraduationIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="m3 9 9-5 9 5-9 5-9-5Z" />
+      <path d="M7 11.3v4.2c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.2M21 9v6" />
+    </IconBase>
+  )
+}
+
+function CertificateIcon(props) {
+  return (
+    <IconBase {...props}>
+      <rect x="4" y="3" width="16" height="14" rx="2" />
+      <path d="M8 7h8M8 11h5M9 17v4l3-2 3 2v-4" />
     </IconBase>
   )
 }
@@ -498,6 +716,84 @@ function Hero({ text }) {
   )
 }
 
+function Credentials({ text }) {
+  return (
+    <div className="credentials-block">
+      <motion.div
+        className="credentials-header"
+        initial={{ y: 28, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.85, ease }}
+      >
+        <p className="credentials-kicker">{text.kicker}</p>
+        <h3>{text.title}</h3>
+        <p className="credentials-lead">{text.lead}</p>
+      </motion.div>
+
+      <div className="credential-group">
+        <div className="credential-group-heading">
+          <span className="credential-group-icon" aria-hidden="true">
+            <GraduationIcon size={18} strokeWidth={1.7} />
+          </span>
+          <h4>{text.educationLabel}</h4>
+        </div>
+
+        <div className="education-grid">
+          {text.education.map((item, index) => (
+            <motion.article
+              className="education-card"
+              key={`${item.degree}-${item.years}`}
+              initial={{ y: 24, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7, delay: Math.min(index * 0.06, 0.3), ease }}
+            >
+              <span className="credential-mark" aria-hidden="true">{item.mark}</span>
+              <div className="education-card-copy">
+                <span className="credential-date">{item.years}</span>
+                <h5>{item.degree}</h5>
+                <p>{item.institution}</p>
+                {item.note && <small>{item.note}</small>}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
+      <div className="credential-group credential-group-certifications">
+        <div className="credential-group-heading">
+          <span className="credential-group-icon" aria-hidden="true">
+            <CertificateIcon size={18} strokeWidth={1.7} />
+          </span>
+          <h4>{text.certificationsLabel}</h4>
+        </div>
+
+        <div className="certification-grid">
+          {text.certifications.map((item, index) => (
+            <motion.article
+              className="certification-card"
+              key={`${item.name}-${item.issued}`}
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: Math.min(index * 0.05, 0.3), ease }}
+            >
+              <div className="certification-card-top">
+                <span className="credential-mark credential-mark-small" aria-hidden="true">{item.mark}</span>
+                <span className="credential-date">{item.issued}</span>
+              </div>
+              <h5>{item.name}</h5>
+              <p>{item.issuer}</p>
+              {item.status && <small>{item.status}</small>}
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function About({ text }) {
   return (
     <section className="about-section" id="about">
@@ -530,6 +826,8 @@ function About({ text }) {
           ))}
         </div>
       </div>
+
+      <Credentials text={text.credentials} />
     </section>
   )
 }
