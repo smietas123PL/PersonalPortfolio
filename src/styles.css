@@ -1325,9 +1325,29 @@ footer {
     height: 2.05rem;
   }
 
+  .hero-shell {
+    height: clamp(40rem, 100svh, 52rem);
+    min-height: 40rem;
+    max-height: 52rem;
+  }
+
+  @supports (height: 100dvh) {
+    .hero-shell {
+      height: clamp(40rem, 100dvh, 52rem);
+    }
+  }
+
   .hero-content {
-    padding-top: 6.25rem;
-    padding-bottom: 1.5rem;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    justify-content: flex-end;
+    padding-top: 5.75rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-bottom {
+    display: none;
   }
 
   .hero-copy h1 {
@@ -1375,6 +1395,35 @@ footer {
 
   .contact-card {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 37.5rem) and (max-height: 43rem) {
+  .hero-shell {
+    height: auto;
+    min-height: 40rem;
+    max-height: none;
+  }
+
+  .hero-content {
+    height: auto;
+    min-height: 40rem;
+    justify-content: flex-end;
+    padding-top: 5.5rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.25rem, 11.2vw, 3rem);
+  }
+
+  .hero-lead {
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    margin-top: 1rem;
   }
 }
 
@@ -1510,6 +1559,30 @@ footer {
 
   .proof-slide:hover .proof-media img {
     transform: scale(1.015);
+  }
+}
+
+
+@media print {
+  .navbar {
+    position: absolute;
+  }
+
+  .hero-shell,
+  .hero-content {
+    height: auto !important;
+    min-height: 42rem !important;
+    max-height: 52rem !important;
+  }
+
+  .hero-content {
+    justify-content: flex-end;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-bottom {
+    display: none;
   }
 }
 

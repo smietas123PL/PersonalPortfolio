@@ -1,6 +1,6 @@
-# Grzegorz Cieślik Portfolio 3.0.1
+# Grzegorz Cieślik Portfolio 3.0.2
 
-Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Wersja 3.0.1 stabilizuje warstwę layoutu do modelu **intrinsic responsive design**, dzięki czemu komponenty reagują na faktycznie dostępną przestrzeń zamiast na listę konkretnych urządzeń.
+Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Wersja 3.0.2 stabilizuje warstwę layoutu do modelu **intrinsic responsive design**, dzięki czemu komponenty reagują na faktycznie dostępną przestrzeń zamiast na listę konkretnych urządzeń.
 
 ## Adresy językowe
 
@@ -34,7 +34,7 @@ npm run preview
 6. Ustaw preferowaną domenę główną.
 7. Skopiuj dokładne rekordy DNS pokazane przez Vercel do panelu nazwa.pl.
 
-## Architektura responsywna 3.0.1
+## Architektura responsywna 3.0.2
 
 - płynne odstępy i typografia oparte na `clamp()`,
 - stabilne siatki przełączane przez container queries dopiero przy bezpiecznej szerokości kolumn,
@@ -47,7 +47,7 @@ npm run preview
 - hover tylko na urządzeniach z precyzyjnym wskaźnikiem,
 - respektowanie `prefers-reduced-motion`.
 
-## Poprawki stabilizujące 3.0.1
+## Poprawki stabilizujące 3.0.2
 
 - układ O mnie pozostaje jednokolumnowy, dopóki obie kolumny nie mają wystarczającej szerokości,
 - credentials przechodzą do dwóch kolumn dopiero w szerokim kontenerze,
@@ -96,3 +96,11 @@ public/
 ## Kontakt
 
 Strona korzysta z adresu `kontakt@gregcieslik.pl` oraz bezpośredniego linku do LinkedIn.
+
+
+## Mobile hero hotfix 3.0.2
+
+- capped mobile hero height between 40rem and 52rem
+- removed the empty mobile hero footer spacer
+- added a short-screen fallback
+- added print and full-page capture safeguards
