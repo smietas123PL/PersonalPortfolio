@@ -42,7 +42,7 @@ export function Contact({ text }) {
         </motion.div>
 
         <motion.div
-          className="contact-card"
+          className="contact-card contact-card-centered"
           initial={{ y: 24, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -53,7 +53,7 @@ export function Contact({ text }) {
             <span>{text.emailLabel}</span>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
-          <div className="contact-actions">
+          <div className="contact-actions contact-actions-centered">
             <a className="contact-button contact-button-primary" href={`mailto:${EMAIL}`}>
               <MailIcon size={17} aria-hidden="true" />
               {text.write}

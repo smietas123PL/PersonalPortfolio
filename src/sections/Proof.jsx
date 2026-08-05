@@ -121,15 +121,6 @@ export function Proof({ text }) {
         </div>
       </div>
 
-      <motion.p
-        className="proof-note"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 0.15 }}
-      >
-        {text.note}
-      </motion.p>
     </section>
   )
 }
