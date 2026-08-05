@@ -206,6 +206,8 @@ export const copy = {
       lead:
         'Wybrane materiały pokazujące, jak przekładam strategię AI na architekturę rozwiązania, model pracy i plan wdrożenia. Zakres publiczny obejmuje wyłącznie informacje odpowiednie dla portfolio.',
       view: 'Zobacz materiał',
+      previous: 'Poprzedni projekt',
+      next: 'Następny projekt',
       note:
         'Materiały koncepcyjne i wdrożeniowe. Szczegóły organizacyjne oraz dane wrażliwe pozostają poza zakresem publicznym.',
       projects: [
@@ -455,6 +457,8 @@ export const copy = {
       lead:
         'Selected materials showing how I translate an AI strategy into solution architecture, an operating model and an implementation plan. The public scope includes only information suitable for a portfolio.',
       view: 'View artefact',
+      previous: 'Previous project',
+      next: 'Next project',
       note:
         'Concept and implementation materials. Organisational details and sensitive data remain outside the public scope.',
       projects: [

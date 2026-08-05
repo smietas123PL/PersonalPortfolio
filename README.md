@@ -1,14 +1,14 @@
-# Grzegorz Cieślik Portfolio 2.8.0
+# Grzegorz Cieślik Portfolio 3.0.0
 
-Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Projekt jest przygotowany do wdrożenia na Vercel i podłączenia domeny `www.gregcieslik.pl`.
+Dwujęzyczne portfolio osobiste zbudowane w React, Vite i Motion. Wersja 3.0.0 przebudowuje warstwę layoutu do modelu **intrinsic responsive design**, dzięki czemu komponenty reagują na faktycznie dostępną przestrzeń zamiast na listę konkretnych urządzeń.
 
-## Najważniejsze adresy
+## Adresy językowe
 
 - `/pl/` - wersja polska
 - `/en/` - wersja angielska
-- `/` - przekierowanie do `/pl/`
+- `/` - przekierowanie do odpowiedniej wersji językowej
 
-Każda wersja językowa ma osobny canonical, `hreflang`, metadane Open Graph, Twitter Card oraz dane strukturalne `ProfilePage` i `Person`.
+Obie wersje mają osobne canonicale, `hreflang`, metadane Open Graph, Twitter Card oraz dane strukturalne `ProfilePage` i `Person`.
 
 ## Uruchomienie lokalne
 
@@ -26,26 +26,43 @@ npm run preview
 
 ## Wdrożenie na Vercel
 
-1. Zaimportuj repozytorium lub prześlij zawartość paczki do nowego projektu Vercel.
-2. Framework powinien zostać wykryty jako Vite.
+1. Zaimportuj repozytorium albo prześlij wszystkie pliki z paczki do projektu Vercel.
+2. Framework: Vite.
 3. Build Command: `npm run build`.
 4. Output Directory: `dist`.
-5. Dodaj domeny `gregcieslik.pl` i `www.gregcieslik.pl` w ustawieniach projektu.
-6. Ustaw `www.gregcieslik.pl` jako domenę główną.
-7. Skopiuj rekordy DNS pokazane przez Vercel do panelu DNS w nazwa.pl.
+5. Dodaj domeny `gregcieslik.pl` i `www.gregcieslik.pl`.
+6. Ustaw preferowaną domenę główną.
+7. Skopiuj dokładne rekordy DNS pokazane przez Vercel do panelu nazwa.pl.
 
-Nie wpisuj rekordów DNS na podstawie przykładu. Użyj dokładnie wartości wygenerowanych dla projektu przez Vercel.
+## Architektura responsywna 3.0.0
 
-## Kontakt
+- płynne odstępy i typografia oparte na `clamp()`,
+- siatki oparte na `auto-fit`, `minmax()` i naturalnym przepływie treści,
+- container queries dla credentials, kart kompetencji, slidera, procesu i kontaktu,
+- tylko trzy globalne breakpointy: 600 px, 900 px i 1200 px,
+- brak sztywnych wysokości zależnych od długości tekstu,
+- dedykowane filmy i postery hero dla desktopu oraz mobile,
+- stabilny układ PL i EN bez osobnych poprawek językowych,
+- obsługa zoomu, długich nagłówków i wąskich kontenerów,
+- hover tylko na urządzeniach z precyzyjnym wskaźnikiem,
+- respektowanie `prefers-reduced-motion`.
 
-Sekcja kontaktowa udostępnia główną akcję „Napisz e-mail”, przycisk kopiowania adresu oraz bezpośredni link do LinkedIn.
-
-## Struktura
+## Najważniejsze komponenty
 
 ```text
 src/
   components/
+    MenuOverlay.jsx
+    Navbar.jsx
+    SectionHeader.jsx
+    VideoBackground.jsx
   sections/
+    About.jsx
+    Approach.jsx
+    Contact.jsx
+    Expertise.jsx
+    Hero.jsx
+    Proof.jsx
   assets/
   App.jsx
   content.js
@@ -57,12 +74,16 @@ en/index.html
 public/
 ```
 
+## Zakres testów rekomendowanych po deploymencie
 
-## Zmiany 2.8.0
+- szerokości: 320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920 i 2560 px,
+- zoom: 100%, 125%, 150% i 200%,
+- języki: PL i EN,
+- orientacja pionowa i pozioma telefonu,
+- klawiatura: menu, focus trap, Escape i skip link,
+- gest przesunięcia w sliderze projektów,
+- `prefers-reduced-motion`.
 
-- Zwiększone najmniejsze teksty i kontrast opisów, szczególnie na urządzeniach mobilnych.
-- Dodany osobny pionowy film i poster hero dla ekranów do 767 px.
-- Historia wykształcenia i historia certyfikatów mają osobne rozwijane sekcje.
-- Główna akcja kontaktowa prowadzi bezpośrednio do wiadomości e-mail.
-- Przycisk kopiowania adresu pozostaje akcją pomocniczą.
-- Archiwum wydania jest weryfikowane po ponownym rozpakowaniu.
+## Kontakt
+
+Strona korzysta z adresu `kontakt@gregcieslik.pl` oraz bezpośredniego linku do LinkedIn.

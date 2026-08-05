@@ -29,7 +29,7 @@ export function Contact({ text }) {
 
   return (
     <footer className="contact-section" id="contact">
-      <div className="contact-inner">
+      <div className="section-inner contact-inner">
         <motion.div
           className="contact-heading"
           initial={{ y: 28, opacity: 0 }}
@@ -42,31 +42,34 @@ export function Contact({ text }) {
         </motion.div>
 
         <motion.div
-          className="contact-card contact-card-centered"
+          className="contact-card"
           initial={{ y: 24, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.1, ease }}
         >
-          <p className="contact-copy">{text.body}</p>
+          <div className="contact-primary">
+            <p className="contact-copy">{text.body}</p>
+            <div className="contact-actions">
+              <a className="contact-button contact-button-primary" href={`mailto:${EMAIL}`}>
+                <MailIcon size={17} aria-hidden="true" />
+                {text.write}
+              </a>
+              <button type="button" className="contact-button" onClick={copyEmail}>
+                {copied ? <CheckIcon size={17} aria-hidden="true" /> : <CopyIcon size={17} aria-hidden="true" />}
+                {copied ? text.copied : text.copy}
+              </button>
+              <a className="contact-button" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                <LinkedInIcon size={17} aria-hidden="true" />
+                {text.linkedin}
+                <ArrowUpRightIcon size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
           <div className="contact-email-row">
             <span>{text.emailLabel}</span>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </div>
-          <div className="contact-actions contact-actions-centered">
-            <a className="contact-button contact-button-primary" href={`mailto:${EMAIL}`}>
-              <MailIcon size={17} aria-hidden="true" />
-              {text.write}
-            </a>
-            <button type="button" className="contact-button" onClick={copyEmail}>
-              {copied ? <CheckIcon size={17} aria-hidden="true" /> : <CopyIcon size={17} aria-hidden="true" />}
-              {copied ? text.copied : text.copy}
-            </button>
-            <a className="contact-button" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-              <LinkedInIcon size={17} aria-hidden="true" />
-              {text.linkedin}
-              <ArrowUpRightIcon size={15} aria-hidden="true" />
-            </a>
           </div>
         </motion.div>
 

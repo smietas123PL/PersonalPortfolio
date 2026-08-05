@@ -4,7 +4,7 @@ import heroVideo from '../assets/hero-video.mp4'
 import heroVideoMobile from '../assets/hero-video-mobile.mp4'
 
 const ease = [0.16, 1, 0.3, 1]
-const mobileQuery = '(max-width: 767px)'
+const mobileQuery = '(max-width: 47.99rem)'
 
 export function VideoBackground() {
   const reduceMotion = useReducedMotion()
@@ -26,21 +26,20 @@ export function VideoBackground() {
     <div className="video-stage" aria-hidden="true">
       <motion.div
         className="video-wrap"
-        initial={reduceMotion ? false : { opacity: 0, scale: 1.05 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: reduceMotion ? 0 : 1.8, ease }}
+        transition={{ duration: reduceMotion ? 0 : 1.6, ease }}
       >
         <video
+          key={isMobile ? 'mobile' : 'desktop'}
           autoPlay={!reduceMotion}
           muted
           playsInline
           loop={!reduceMotion}
           preload="metadata"
           poster={isMobile ? '/hero-poster-mobile.webp' : '/hero-poster.webp'}
-        >
-          <source src={heroVideoMobile} type="video/mp4" media={mobileQuery} />
-          <source src={heroVideo} type="video/mp4" />
-        </video>
+          src={isMobile ? heroVideoMobile : heroVideo}
+        />
       </motion.div>
       <div className="video-wash" />
     </div>

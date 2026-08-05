@@ -12,7 +12,7 @@ function EducationRows({ items, startIndex = 0 }) {
           key={`${item.degree}-${item.years}`}
           initial={{ y: 14, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
         >
           <span className="credential-logo">
@@ -39,7 +39,7 @@ function CertificationRows({ items, startIndex = 0 }) {
           key={`${item.name}-${item.issued}`}
           initial={{ y: 14, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
         >
           <span className="credential-logo">
@@ -137,37 +137,40 @@ function Credentials({ text }) {
 export function About({ text }) {
   return (
     <section className="about-section" id="about">
-      <SectionHeader kicker={text.kicker} title={text.title} inverted />
-      <div className="about-grid">
-        <motion.div
-          className="about-copy"
-          initial={{ y: 24, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.8, delay: 0.1, ease }}
-        >
-          <p>{text.body}</p>
-          <blockquote>{text.quote}</blockquote>
-        </motion.div>
+      <div className="section-inner">
+        <SectionHeader kicker={text.kicker} title={text.title} inverted />
 
-        <div className="fact-list">
-          {text.facts.map(([label, value], index) => (
-            <motion.div
-              className="fact-row"
-              key={label}
-              initial={{ x: 20, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.65, delay: index * 0.08, ease }}
-            >
-              <span>{label}</span>
-              <strong>{value}</strong>
-            </motion.div>
-          ))}
+        <div className="about-grid">
+          <motion.div
+            className="about-copy"
+            initial={{ y: 24, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.1, ease }}
+          >
+            <p>{text.body}</p>
+            <blockquote>{text.quote}</blockquote>
+          </motion.div>
+
+          <div className="fact-list">
+            {text.facts.map(([label, value], index) => (
+              <motion.div
+                className="fact-row"
+                key={label}
+                initial={{ y: 16, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.6, delay: index * 0.06, ease }}
+              >
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <Credentials text={text.credentials} />
+        <Credentials text={text.credentials} />
+      </div>
     </section>
   )
 }
