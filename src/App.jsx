@@ -12,14 +12,18 @@ import { Approach } from './sections/Approach'
 import { ValueFramework } from './sections/ValueFramework'
 import { frameworkCopy } from './framework-copy.mjs'
 import { Contact } from './sections/Contact'
+import { InsightsList, ArticlePage } from './sections/Insights'
+import { insightLabels } from './routes/insights.mjs'
 import { routeFor } from './routes/registry.mjs'
 
 const Actions=({children})=><div className="page-actions">{children}</div>
 const Action=({href,children,external=false})=><a className="page-action" href={href} {...(external?{target:'_blank',rel:'noreferrer'}:{})}>{children}<span aria-hidden="true">↗</span></a>
-export default function App({route,buildYear=new Date().getFullYear()}) {
+export default function App({route,articleHtml,buildYear=new Date().getFullYear()}) {
  const language=route.language,text=copy[language],home=homeCopy[language],identity=identityCopy[language]
  const url=layout=>routeFor(language,layout).path
  const framework=frameworkCopy[language]
+ const insights=routeFor(language,'insights')
+ const label=insightLabels[language]
  const about={...text.intro,...home.intro}
  const contact={...text.contact,...home.contact,copyError:identity.contact.copyError}
  const detailed={...home.expertise,...identity.expertise,title:home.expertise.title,kicker:home.expertise.kicker,items:home.expertise.items.map((item,i)=>({...item,challenge:identity.expertise.details[i][0],outcome:identity.expertise.details[i][1]}))}
@@ -30,6 +34,7 @@ export default function App({route,buildYear=new Date().getFullYear()}) {
     <About text={about} compact actions={<Actions><Action href={url('about')}>{identity.about.more}</Action></Actions>}/>
     <Expertise text={home.expertise} actions={<Actions><Action href={url('expertise')}>{identity.expertise.more}</Action></Actions>}/>
     <Approach text={home.approach} actions={<Actions><Action href={url('approach')}>{framework.more}</Action></Actions>}/>
+    {insights&&<InsightsList language={language} latest href={insights.path}/>}
     <section id="contact" className="contact-teaser"><div className="section-inner"><p className="section-kicker">{contact.kicker}</p><h2>{contact.title}</h2><p>{contact.body}</p><Actions><Action href={url('contact')}>{identity.contact.more}</Action><Action href={'mailto:'+EMAIL}>{contact.write}</Action></Actions></div></section>
    </>;break
   case 'about':
@@ -37,7 +42,11 @@ export default function App({route,buildYear=new Date().getFullYear()}) {
   case 'expertise':
    page=<><PageIntro text={identity.expertise}/><Expertise text={detailed} actions={<Actions><Action href={url('approach')}>{identity.expertise.approach}</Action><Action href={url('contact')}>{identity.contact.more}</Action></Actions>}/></>;break
   case 'approach':
-   page=<><PageIntro text={framework}/><ValueFramework text={framework} actions={<Actions><Action href={url('expertise')}>{framework.back}</Action><Action href={url('contact')}>{framework.contact}</Action></Actions>}/></>;break
+   page=<><PageIntro text={framework}/><ValueFramework text={framework} actions={<Actions><Action href={url('expertise')}>{framework.back}</Action>{insights&&<Action href={insights.path}>{label.more}</Action>}<Action href={url('contact')}>{framework.contact}</Action></Actions>}/></>;break
+  case 'insights':
+   page=<><PageIntro text={{kicker:label.caption,title:label.title,lead:label.description}}/><InsightsList language={language}/></>;break
+  case 'article':
+   page=<ArticlePage route={route} html={articleHtml}/>;break
   case 'contact':
    page=<><PageIntro text={identity.contact}/><Contact text={contact} standalone buildYear={buildYear}/></>;break
   default:throw Error('Unknown layout '+route.layout)
