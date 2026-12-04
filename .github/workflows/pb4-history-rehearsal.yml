@@ -1,0 +1,35 @@
+name: PB4 isolated history rehearsal
+on:
+  push:
+    branches:
+      - work/pb4-web-rel-01-rehearsal
+permissions:
+  contents: read
+jobs:
+  local-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Read-only temporary mirror and redacted verification
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_GLOBAL: /dev/null
+        run: |
+          set -euo pipefail
+          umask 077
+          temp="$(mktemp -d "$RUNNER_TEMP/pb4-history-XXXXXX")"
+          trap 'rm -rf "$temp"' EXIT
+          python -m venv "$temp/venv"
+          "$temp/venv/bin/pip" install --disable-pip-version-check 'git-filter-repo==2.47.0'
+          GOBIN="$temp/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+          export PATH="$temp/venv/bin:$temp/bin:$PATH"
+          git clone --mirror https://github.com/smietas123PL/PersonalPortfolio.git "$temp/mirror.git" >"$temp/clone.log" 2>&1
+          # Remove remote configuration without deleting any captured refs.
+          git -C "$temp/mirror.git" config --remove-section remote.origin
+          test -z "$(git -C "$temp/mirror.git" remote)"
+          python "$GITHUB_WORKSPACE/scripts/history-rehearsal.py" "$temp"
