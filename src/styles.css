@@ -1457,3 +1457,13 @@ footer {
 .article-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:3rem}
 
 .privacy-content{max-width:48rem;margin:auto;padding:0 var(--page-gutter) var(--section-space);line-height:1.75;overflow-wrap:anywhere}.privacy-content h2{font-size:clamp(1.35rem,2.4vw,2rem);font-weight:500;line-height:1.25;margin:2.25rem 0 .75rem}.privacy-content a{text-decoration:underline;text-underline-offset:.2em}.privacy-content p{margin:0 0 1rem}.footer-privacy{text-decoration:underline;text-underline-offset:.2em}
+
+/* Final accessibility: stable space for motion toggle; let enlarged content reflow. */
+.motion-control-slot{min-height:44px;margin-top:.75rem}
+.motion-control{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;padding:.5rem .85rem;color:#0a0a0a;background:#fff;border:1px solid var(--border-light);border-radius:999px;cursor:pointer;font-size:.875rem;font-weight:500;line-height:1.3}
+.motion-control[aria-pressed="false"]{background:var(--surface-light)}
+@media(max-width:47.99rem){
+ .hero-shell{height:auto;max-height:none;min-height:40rem}
+ .hero-content{height:auto;min-height:40rem}
+}
+@media(prefers-reduced-motion:reduce){.motion-control-slot{display:none}}

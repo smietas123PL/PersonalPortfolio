@@ -1,13 +1,17 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowDownIcon, ArrowUpRightIcon } from '../icons'
-import { VideoBackground } from '../components/VideoBackground'
+import { VideoBackground, useVideoMode } from '../components/VideoBackground'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Hero({ text, primaryHref='#approach' }) {
+export function Hero({ text, language, primaryHref='#approach' }) {
+  const mode=useVideoMode()
+  const [stopped,setStopped]=useState(false)
+  const label=language==='pl'?'Animacja tła':'Background animation'
   return (
     <section className="hero-shell" id="top">
-      <VideoBackground />
+      <VideoBackground mode={mode} stopped={stopped}/>
       <motion.div
         className="hero-content"
         initial={false}
@@ -53,6 +57,11 @@ export function Hero({ text, primaryHref='#approach' }) {
             </a>
           </motion.div>
 
+          <div className="motion-control-slot">
+            {mode&&<button type="button" className="motion-control" aria-pressed={!stopped} onClick={()=>setStopped(value=>!value)}>
+              <span aria-hidden="true">{stopped?'▶':'Ⅱ'}</span><span>{label}</span>
+            </button>}
+          </div>
         </div>
 
         <div className="hero-bottom">

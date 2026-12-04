@@ -10,7 +10,7 @@ export function SiteLayout({route, language, navigation, children, footer}) {
   const closeMenu=useCallback(()=>setMenuOpen(false),[])
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main-content">{navigation.skip}</a>
+      <a className="skip-link" href="#main-content" inert={menuOpen?true:undefined}>{navigation.skip}</a>
       <Navbar ref={menuButtonRef} route={route} language={language} menuOpen={menuOpen}
         setMenuOpen={setMenuOpen} text={navigation}/>
       <MenuOverlay open={menuOpen} onClose={closeMenu}

@@ -38,7 +38,9 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:4173/pl/ -o /dev/null && break; sleep 1; done
           node scripts/browser-baseline.mjs
-          # Baseline lab metrics, not field Core Web Vitals or a production gate score.
+          node scripts/final-browser.mjs
+          # Final candidate lab targets; field INP and manual review remain separate.
+          export PB4_FINAL_GATE=1
           npm install --prefix "$RUNNER_TEMP/pb4-lighthouse" --no-save --ignore-scripts lighthouse@13.7.0
           export CHROME_PATH="$PB4_CHROME"
           for lang in pl en; do
