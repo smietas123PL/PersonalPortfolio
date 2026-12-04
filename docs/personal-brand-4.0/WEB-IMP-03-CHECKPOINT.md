@@ -1,0 +1,6 @@
+# WEB-IMP-03 — Executive Identity
+Engineering candidate only / inherited release HOLD.
+Base af5befd85d0dc61a545c2c4ef7c072500216679b: run 47397001801 quality SUCCESS, 25/25 unit and 18/18 browser, mobile Performance 99/99, desktop 100/99; current/dist secrets 0, history 1 known finding FAIL.
+WEB-TASK-03-01: independent localized About routes, executive profile and original credentials/statuses unchanged, link to expertise and LinkedIn. Home compact summary without full credentials. No invented outcomes.
+WEB-TASK-03-02: exactly six pillars with challenges, capabilities and clearly labelled intended outcomes on separate pages. Home summary retained. No unsupported delivered-project claims.
+WEB-TASK-03-03: independent Contact pages, actual mailto/LinkedIn and truthful copy success or failure, no forms. Shared adaptive nav and route-specific language switch, compact footer, real links only. Existing home fragments retained for compatibility; My Approach remains home fragment until 04. Insights not active. Registry drives routes and reciprocal sitemap; route metadata and static templates for each page. No backend or dependencies. New candidate must pass updated unit/browser/static checks; pending evidence. Manual review, historical exposure, safe rollback, branch protection remain open. No merge or production authorization.
