@@ -7,11 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "vercel-build": "npm run check:manifest && npm test && npm run build && npm run check:dist",
+    "vercel-build": "npm run check:manifest && npm test && npm run build && npm run check:dist && npm run check:security",
     "test": "node --test scripts/*.test.mjs",
     "check:manifest": "node scripts/preflight.mjs --manifest-only",
     "check:dist": "node scripts/check-dist.mjs",
-    "check": "node scripts/preflight.mjs && npm test && npm run build && npm run check:dist"
+    "check": "node scripts/preflight.mjs && npm test && npm run build && npm run check:dist && npm run check:security",
+    "check:security": "npm audit --audit-level=high"
   },
   "dependencies": {
     "motion": "12.43.0",

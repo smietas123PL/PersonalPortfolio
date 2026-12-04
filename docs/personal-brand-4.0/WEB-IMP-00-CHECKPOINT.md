@@ -8,3 +8,6 @@ Tests: npm ci, npm run check, remote preview and smoke pending. Manifest-only re
 Known SEO issue: www redirects to apex; current canonicals use www. Resolve in SEO/foundation scope. Root redirect intentionally retained until WEB-IMP-02.
 Local toolchain Node 22.16.0/npm 10.9.2; requires Node 24. Use preview build as remote evidence, not substitute for missing manual/security checks.
 Run: npm ci; npm run check; npm audit; review preview. Do not merge before exact SHA/tree approval and required tests PASS.
+
+## First preview evidence
+Candidate 26346b15dd35632646997e062b92cbb3a0087789, deployment dpl_2cndpk3Ns7ZJr3QMS82fnve17Yx5: READY, npm ci passed, Node 24 and manifest checks passed, 10/10 tests passed, Vite build and dist checks passed. Install reported 3 high vulnerabilities. Add mandatory npm audit --audit-level=high to both local and hosted checks; no waiver and no production release. New candidate must rerun tests. Full history scan, manual baseline and production approval pending.
