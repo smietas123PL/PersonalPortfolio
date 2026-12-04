@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
-
 @import './styles/tokens.css';
+
+@font-face{font-family:Inter;src:url('/fonts/inter-v4.1.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap;}
 
 *,
 *::before,
@@ -1455,3 +1455,5 @@ footer {
 .article-body ul,.article-body ol{padding-inline-start:1.5rem}
 .article-resources{margin-top:3rem;padding:1.5rem;border:1px solid var(--border-light);border-radius:var(--radius-md)}
 .article-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:3rem}
+
+.privacy-content{max-width:48rem;margin:auto;padding:0 var(--page-gutter) var(--section-space);line-height:1.75;overflow-wrap:anywhere}.privacy-content h2{font-size:clamp(1.35rem,2.4vw,2rem);font-weight:500;line-height:1.25;margin:2.25rem 0 .75rem}.privacy-content a{text-decoration:underline;text-underline-offset:.2em}.privacy-content p{margin:0 0 1rem}.footer-privacy{text-decoration:underline;text-underline-offset:.2em}

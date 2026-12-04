@@ -103,6 +103,26 @@ export const staticRoutes=Object.freeze([
     "layout": "approach",
     "title": "My Approach",
     "description": "The Integrated Value Framework — leadership principles, the value creation lifecycle and six dimensions of business value."
+  },
+  {
+    "id": "privacy-pl",
+    "language": "pl",
+    "path": "/pl/prywatnosc/",
+    "file": "pl/prywatnosc/index.html",
+    "partner": "privacy-en",
+    "layout": "privacy",
+    "title": "Prywatność",
+    "description": "Informacje o prywatności, hostingu, kontakcie i przysługujących prawach."
+  },
+  {
+    "id": "privacy-en",
+    "language": "en",
+    "path": "/en/privacy/",
+    "file": "en/privacy/index.html",
+    "partner": "privacy-pl",
+    "layout": "privacy",
+    "title": "Privacy",
+    "description": "Privacy information about hosting, correspondence and your rights."
   }
 ].map(Object.freeze))
 export const routes=Object.freeze([...staticRoutes,...articleRoutes(articles).map(Object.freeze)])
