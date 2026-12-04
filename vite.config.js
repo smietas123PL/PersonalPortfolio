@@ -1,10 +1,15 @@
+import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 const rootDir = dirname(fileURLToPath(import.meta.url))
 
+const hosting = JSON.parse(readFileSync(resolve(rootDir, 'vercel.json'), 'utf8'))
+const globalHeaders = Object.fromEntries(hosting.headers.find(rule => rule.source === '/(.*)').headers.map(({key, value}) => [key, value]))
+
 export default defineConfig({
+  preview: { headers: globalHeaders },
   esbuild: {
     jsx: 'automatic',
   },

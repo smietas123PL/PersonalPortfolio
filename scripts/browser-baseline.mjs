@@ -12,12 +12,14 @@ try {
     for (const width of [320,390,768,1024,1440,1920,2560]) {
       const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
       const errors=[];
+      await page.addInitScript(() => { window.__pb4CspViolations=[]; document.addEventListener('securitypolicyviolation', event => window.__pb4CspViolations.push(event.effectiveDirective)); });
       const externalHosts=new Set();
       page.on('request',req=>{try {const u=new URL(req.url());if(/^https?:$/.test(u.protocol)&&u.hostname!=='127.0.0.1')externalHosts.add(u.hostname);}catch{}});
       page.on('pageerror',()=>errors.push('pageerror'));
       try {
         const response=await page.goto('http://127.0.0.1:4173/'+language+'/',{waitUntil:'domcontentloaded',timeout:15000});
         assert.equal(response.status(),200);
+        assert.ok(response.headers()['content-security-policy']?.includes("object-src 'none'"), 'CSP header missing');
         await page.locator('h1').waitFor({state:'visible',timeout:10000});
         await page.locator('.menu-pill').waitFor();
         await page.waitForTimeout(1700);
@@ -35,6 +37,7 @@ try {
         assert.equal(await trigger.evaluate(e=>document.activeElement===e),true,'focus restoration');
         assert.equal(await page.locator('.language-switch a[lang="'+(language==='pl'?'en':'pl')+'"]').getAttribute('href'),language==='pl'?'/en/':'/pl/');
         assert.equal(errors.length,0);
+        assert.deepEqual(await page.evaluate(()=>window.__pb4CspViolations), [], 'CSP violation');
         if(width===390||width===1440) {
           const image=await page.screenshot({fullPage:false,animations:'disabled'});
           if(process.env.RUNNER_TEMP)writeFileSync(join(process.env.RUNNER_TEMP,'pb4-'+language+'-'+width+'.png'),image);
@@ -43,6 +46,32 @@ try {
       } catch(e) {failures++;console.error('FAIL browser '+language+' '+width+' '+e.message.slice(0,200));}
       finally {await page.close();}
     }
+  }
+  for (const language of ['pl','en']) {
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference',locale:language==='pl'?'pl-PL':'en-US'});
+    const errors=[];
+    page.on('pageerror',()=>errors.push('pageerror'));
+    await page.addInitScript(()=>{window.__pb4CspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.__pb4CspViolations.push(e.effectiveDirective));});
+    try {
+      await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+      await page.waitForURL('**/'+language+'/');
+      await page.locator('h1').waitFor({state:'visible'});
+      await page.waitForTimeout(1700);
+      assert.equal(await page.locator('video').count(),1);
+      const video=await page.locator('video').evaluate(v=>({poster:v.getAttribute('poster'),src:v.getAttribute('src'),error:!!v.error}));
+      assert.equal(video.poster,'/hero-poster-mobile.webp');
+      assert.ok(video.src && !video.error);
+      assert.deepEqual(await page.evaluate(()=>window.__pb4CspViolations), []);
+      const alternate=language==='pl'?'en':'pl';
+      await page.locator('.language-switch a[lang="'+alternate+'"]').click();
+      await page.waitForURL('**/'+alternate+'/');
+      await page.locator('h1').waitFor({state:'visible'});
+      assert.equal(await page.locator('html').getAttribute('lang'),alternate);
+      assert.deepEqual(await page.evaluate(()=>window.__pb4CspViolations), []);
+      assert.equal(errors.length,0);
+      console.log('PASS animated root and language navigation '+language);
+    } catch(e) {failures++;console.error('FAIL animated root and language navigation '+language+' '+e.message.slice(0,200));}
+    finally {await page.close();}
   }
 } finally {await browser.close();}
 if(failures) process.exitCode=1;
