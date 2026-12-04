@@ -55,7 +55,16 @@ if result.returncode:
     for key in ["expected one remote, origin","expected freshly packed repo","does not look like a fresh clone","unrecognized arguments","fatal:"]:
         if key in message: print("Filter diagnostic: "+key,flush=True)
     raise SystemExit("Local filter failed; raw logs intentionally withheld")
+# Some filter-repo modes retain the inert origin. Verify it and remove only config.
+remaining=git("remote").strip()
+if remaining:
+    assert remaining==b"origin"
+    assert git("remote","get-url","origin").decode().strip()==str(temp/"nonexistent-remote")
+    assert git("remote","get-url","--push","origin").decode().strip()==str(temp/"nonexistent-remote")
+    assert not (temp/"nonexistent-remote").exists()
+    git("config","--remove-section","remote.origin")
 assert not git("remote").strip()
+print("PASS local filter exit and no configured remote",flush=True)
 after=refs()
 assert set(before)==set(after),"Unexpected ref creation/removal"
 assert all(listing(v)==expected[k] for k,v in after.items()),"Unexpected tip content changes"
