@@ -11,7 +11,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -38,6 +38,49 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:4173/pl/ -o /dev/null && break; sleep 1; done
           node scripts/browser-baseline.mjs
+          # Baseline lab metrics, not field Core Web Vitals or a production gate score.
+          npm install --prefix "$RUNNER_TEMP/pb4-lighthouse" --no-save --ignore-scripts lighthouse@13.7.0
+          export CHROME_PATH="$PB4_CHROME"
+          for lang in pl en; do
+            for profile in mobile desktop; do
+              report="$RUNNER_TEMP/lh-$lang-$profile.json"
+              flags=()
+              if [ "$profile" = desktop ]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/pb4-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:4173/$lang/" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="$report" "${flags[@]}"
+              node scripts/report-lighthouse.mjs "$report" "$lang" "$profile"
+            done
+          done
+  dist-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build current candidate
+        run: |
+          npm ci
+          npm run build
+      - name: Scan generated dist (redacted, no raw findings)
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          set +e
+          "$RUNNER_TEMP/bin/gitleaks" dir dist --redact=100 --exit-code 23 --report-format json --report-path "$temp/dist.json" >"$temp/dist.log" 2>&1
+          rc=$?
+          set -e
+          python - "$temp/dist.json" "$rc" <<'PY'
+          import json, pathlib, sys
+          p=pathlib.Path(sys.argv[1])
+          print(f'dist: exit={sys.argv[2]}; findings={len(json.loads(p.read_text()) or []) if p.exists() else "unavailable"}')
+          PY
+          test "$rc" -eq 0
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10

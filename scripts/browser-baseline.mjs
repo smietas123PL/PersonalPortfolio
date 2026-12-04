@@ -12,6 +12,8 @@ try {
     for (const width of [320,390,768,1024,1440,1920,2560]) {
       const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
       const errors=[];
+      const externalHosts=new Set();
+      page.on('request',req=>{try {const u=new URL(req.url());if(/^https?:$/.test(u.protocol)&&u.hostname!=='127.0.0.1')externalHosts.add(u.hostname);}catch{}});
       page.on('pageerror',()=>errors.push('pageerror'));
       try {
         const response=await page.goto('http://127.0.0.1:4173/'+language+'/',{waitUntil:'domcontentloaded',timeout:15000});
@@ -37,7 +39,7 @@ try {
           const image=await page.screenshot({fullPage:false,animations:'disabled'});
           if(process.env.RUNNER_TEMP)writeFileSync(join(process.env.RUNNER_TEMP,'pb4-'+language+'-'+width+'.png'),image);
         }
-        console.log('PASS browser '+language+' '+width+' '+JSON.stringify(metrics));
+        console.log('PASS browser '+language+' '+width+' '+JSON.stringify({...metrics,externalHosts:[...externalHosts].sort()}));
       } catch(e) {failures++;console.error('FAIL browser '+language+' '+width+' '+e.message.slice(0,200));}
       finally {await page.close();}
     }
