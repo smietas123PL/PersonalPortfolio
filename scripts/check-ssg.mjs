@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync,existsSync } from 'node:fs'
+import { articles } from '../src/generated/articles.mjs'
 import { routes,absolute,partnerFor,sitemap,canonicalOrigin,gateway,routeForPath } from '../src/routes/registry.mjs'
 for(const route of routes){
  const html=readFileSync('dist/'+route.file,'utf8')
@@ -25,6 +26,7 @@ for(const route of routes){
   assert.ok(!html.includes('class="credentials-block"'))
   assert.ok(html.includes('href="'+(route.language==='pl'?'/pl/moje-podejscie/':'/en/my-approach/')+'"'))
   assert.ok(html.includes('id="approach"'))
+  assert.equal((html.match(/class="insight-card"/g)||[]).length,Math.min(3,articles.length))
  }else if(route.layout==='about'){
   assert.ok(html.includes('class="credentials-block"'))
   assert.equal((html.match(/class="credential-row education-row"/g)||[]).length,6)
@@ -37,6 +39,14 @@ for(const route of routes){
   assert.equal((html.match(/class="framework-item"/g)||[]).length,18)
   assert.equal((html.match(/class="framework-indicator"/g)||[]).length,6)
   assert.equal((html.match(/class="framework-map-link"/g)||[]).length,3)
+ }else if(route.layout==='insights'){
+  assert.equal((html.match(/class="insight-card"/g)||[]).length,articles.length)
+ }else if(route.layout==='article'){
+  const article=articles.find(a=>a.id===route.articleId)
+  assert.ok(html.includes('class="article-body"')&&html.includes('class="article-byline"'))
+  assert.ok(html.includes('https://www.linkedin.com/sharing/share-offsite/'))
+  assert.equal((html.match(/ download=""/g)||[]).length,article.resources?.length??0)
+  for(const asset of [article.cover,...(article.media??[]),...(article.resources??[])].filter(Boolean))assert.ok(existsSync('dist/media/articles/'+article.id+'/'+asset.path))
  }else if(route.layout==='contact'){
   assert.ok(html.includes('mailto:kontakt@gregcieslik.pl')&&html.includes('class="clipboard-feedback"'))
   assert.ok(!/<form(?:\s|>)/.test(html))
@@ -52,3 +62,5 @@ assert.ok(gatewayHtml.includes('rel="canonical" href="'+absolute('/')+'"'))
 assert.ok(gatewayHtml.includes('href="/pl/"')&&gatewayHtml.includes('href="/en/"'))
 assert.ok(!/http-equiv=["']refresh|window\.location|navigator\.language/i.test(gatewayHtml))
 console.log('PASS static routes, links, sitemap, gateway and server bundle isolation')
+
+if(!articles.length){assert.ok(!existsSync('dist/pl/artykuly')&&!existsSync('dist/en/insights')&&!existsSync('dist/media/articles'))}

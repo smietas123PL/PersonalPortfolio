@@ -6,7 +6,7 @@ import { SectionHeader } from '../components/SectionHeader'
 function ArticleCard({article,language}){
  const loc=article.locales[language],label=insightLabels[language]
  return <article className="insight-card">
-  {article.cover&&<a href={articlePath(article,language)} tabIndex={-1} aria-hidden="true"><img src={assetUrl(article,article.cover)} alt="" loading="lazy" decoding="async" className="insight-cover"/></a>}
+  {article.cover&&<img src={assetUrl(article,article.cover)} alt={article.cover.alt[language]} loading="lazy" decoding="async" className="insight-cover"/>}
   <div className="insight-card-copy"><time dateTime={article.publishedAt}>{article.publishedAt}</time>
    <h3><a href={articlePath(article,language)}>{loc.title}</a></h3><p>{loc.excerpt}</p>
    <a className="insight-read" href={articlePath(article,language)} aria-label={label.read+': '+loc.title}>{label.read} <span aria-hidden="true">↗</span></a>
