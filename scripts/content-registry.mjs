@@ -75,12 +75,16 @@ function validatedMarkdown(source,article,lang,images){
  const visit=items=>{
   for(const token of items){
    required(!['html_inline','html_block'].includes(token.type),'Raw HTML is forbidden')
+   if(token.type==='heading_open'&&token.tag==='h1')token.tag='h2'
+   if(token.type==='heading_close'&&token.tag==='h1')token.tag='h2'
    if(token.type==='link_open')required(allowedLink(token.attrGet('href')),'Unsafe Markdown link')
    if(token.type==='image'){
     const path=token.attrGet('src'),asset=images.get(path)
     required(!!asset,'Unregistered or remote Markdown image')
     required(token.content===asset.alt[lang],'Image alt must match localized metadata')
     token.attrSet('src','/media/articles/'+article.id+'/'+path)
+    token.attrSet('loading','lazy')
+    token.attrSet('decoding','async')
    }
    if(token.children)visit(token.children)
   }

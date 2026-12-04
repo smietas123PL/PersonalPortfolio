@@ -9,3 +9,5 @@ dist/
 .env.*
 !.env.example
 .pb4-ssg/
+.pb4-content/
+src/generated/

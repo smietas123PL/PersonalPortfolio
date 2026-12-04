@@ -1,7 +1,9 @@
+import { articles } from '../generated/articles.mjs'
+import { articleRoutes } from './insights.mjs'
 export const canonicalOrigin='https://gregcieslik.pl'
 export const languages=Object.freeze(['pl','en'])
 export const gateway=Object.freeze({id:'gateway',path:'/',file:'index.html',layout:'gateway'})
-export const routes=Object.freeze([
+export const staticRoutes=Object.freeze([
   {
     "id": "home-pl",
     "language": "pl",
@@ -103,6 +105,7 @@ export const routes=Object.freeze([
     "description": "The Integrated Value Framework — leadership principles, the value creation lifecycle and six dimensions of business value."
   }
 ].map(Object.freeze))
+export const routes=Object.freeze([...staticRoutes,...articleRoutes(articles).map(Object.freeze)])
 export const indexableRoutes=Object.freeze([gateway,...routes])
 export const routeById=id=>routes.find(r=>r.id===id)
 export const routeFor=(language,layout)=>routes.find(r=>r.language===language&&r.layout===layout)
@@ -110,13 +113,13 @@ export const routeForPath=path=>routes.find(r=>r.path===(path.endsWith('/')?path
 export const homeFor=language=>routeFor(language,'home')
 export const partnerFor=route=>routeById(route.partner)
 export const absolute=path=>new URL(path,canonicalOrigin).href
-export const navigationFor=route=>['home','about','expertise','approach','contact'].map(id=>{
+export const navigationFor=route=>['home','about','expertise','approach',...(articles.length?['insights']:[]),'contact'].map(id=>{
  const destination=routeFor(route.language,id)
- return {id,href:destination.path,current:destination.id===route.id}
+ return {id,href:destination.path,current:destination.id===route.id||(id==='insights'&&route.layout==='article')}
 })
 export function sitemap(){
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+indexableRoutes.map(r=>{
-  const pair=r===gateway?languages.map(homeFor):languages.map(lang=>routeFor(lang,r.layout))
+  const pair=r===gateway?languages.map(homeFor):[r,partnerFor(r)].sort((a,b)=>languages.indexOf(a.language)-languages.indexOf(b.language))
   const links=pair.map(p=>'    <xhtml:link rel="alternate" hreflang="'+p.language+'" href="'+absolute(p.path)+'" />').join('\n')
   return '  <url>\n    <loc>'+absolute(r.path)+'</loc>\n'+links+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+absolute('/')+'" />\n  </url>'
  }).join('\n')+'\n</urlset>\n'

@@ -9,3 +9,5 @@ dist
 **/.env
 **/.env.*
 .pb4-ssg
+.pb4-content
+src/generated
