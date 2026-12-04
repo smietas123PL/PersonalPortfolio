@@ -1,13 +1,11 @@
 import { forwardRef } from 'react'
 import { motion } from 'motion/react'
 import { BrandMark, PlusIcon } from '../icons'
+import { languages, homeFor } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 
-const languageUrls = {
-  pl: '/pl/',
-  en: '/en/',
-}
+const languageUrls = Object.fromEntries(languages.map(code=>[code,homeFor(code).path]))
 
 export const Navbar = forwardRef(function Navbar(
   { language, menuOpen, setMenuOpen, text },
@@ -16,7 +14,7 @@ export const Navbar = forwardRef(function Navbar(
   return (
     <motion.header
       className="navbar"
-      initial={{ y: -16, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease }}
     >

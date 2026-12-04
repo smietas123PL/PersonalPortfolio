@@ -1,8 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
-import { MotionConfig } from 'motion/react'
 import { copy } from './content'
-import { Navbar } from './components/Navbar'
-import { MenuOverlay } from './components/MenuOverlay'
+import { SiteLayout } from './layouts/SiteLayout'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
 import { Expertise } from './sections/Expertise'
@@ -10,47 +7,16 @@ import { Proof } from './sections/Proof'
 import { Approach } from './sections/Approach'
 import { Contact } from './sections/Contact'
 
-export default function App({ language = 'pl' }) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const menuButtonRef = useRef(null)
-  const text = copy[language] || copy.pl
-  const closeMenu = useCallback(() => setMenuOpen(false), [])
-
+export default function App({language='pl',buildYear=new Date().getFullYear()}) {
+  const text=copy[language]||copy.pl
   return (
-    <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main-content">{text.nav.skip}</a>
-
-      <Navbar
-        ref={menuButtonRef}
-        language={language}
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-        text={text.nav}
-      />
-
-      <MenuOverlay
-        open={menuOpen}
-        onClose={closeMenu}
-        text={text.nav}
-        triggerRef={menuButtonRef}
-      />
-
-      <main
-        id="main-content"
-        tabIndex="-1"
-        inert={menuOpen ? true : undefined}
-        aria-hidden={menuOpen ? 'true' : undefined}
-      >
-        <Hero text={text.hero} />
-        <About text={text.intro} />
-        <Expertise text={text.expertise} />
-        <Proof text={text.proof} />
-        <Approach text={text.approach} />
-      </main>
-
-      <div inert={menuOpen ? true : undefined} aria-hidden={menuOpen ? 'true' : undefined}>
-        <Contact text={text.contact} />
-      </div>
-    </MotionConfig>
+    <SiteLayout language={language} navigation={text.nav}
+      footer={<Contact text={text.contact} buildYear={buildYear}/>}>
+      <Hero text={text.hero}/>
+      <About text={text.intro}/>
+      <Expertise text={text.expertise}/>
+      <Proof text={text.proof}/>
+      <Approach text={text.approach}/>
+    </SiteLayout>
   )
 }

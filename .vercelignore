@@ -8,3 +8,4 @@ dist
 .env.*
 **/.env
 **/.env.*
+.pb4-ssg

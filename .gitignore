@@ -8,3 +8,4 @@ dist/
 .env
 .env.*
 !.env.example
+.pb4-ssg/

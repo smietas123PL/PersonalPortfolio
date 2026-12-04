@@ -11,14 +11,14 @@ export function Hero({ text }) {
       <VideoBackground />
       <motion.div
         className="hero-content"
-        initial={{ y: 20, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.9, ease }}
       >
         <div className="hero-copy">
           <motion.p
             className="hero-eyebrow"
-            initial={{ y: 14, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.7, ease }}
           >
@@ -26,7 +26,7 @@ export function Hero({ text }) {
           </motion.p>
 
           <motion.h1
-            initial={{ y: 20, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.65, duration: 0.8, ease }}
           >
@@ -35,7 +35,7 @@ export function Hero({ text }) {
 
           <motion.p
             className="hero-lead"
-            initial={{ y: 16, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.82, duration: 0.8, ease }}
           >
@@ -44,7 +44,7 @@ export function Hero({ text }) {
 
           <motion.div
             className="hero-actions"
-            initial={{ y: 16, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.98, duration: 0.8, ease }}
           >
