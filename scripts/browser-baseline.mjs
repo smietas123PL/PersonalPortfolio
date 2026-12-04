@@ -57,7 +57,10 @@ try {
       page.on('console',msg=>{if(msg.type()==='error' && /hydrat|Minified React error #4(?:18|19|21|22|23|24|25)/i.test(msg.text()))errors.push('hydration-error')});
     await page.addInitScript(()=>{window.__pb4CspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.__pb4CspViolations.push(e.effectiveDirective));});
     try {
-      await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+      const gateway=await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+      assert.equal(gateway.status(),200);
+      assert.equal(new URL(page.url()).pathname,'/');
+      await page.locator('a[hreflang="'+language+'"]').click();
       await page.waitForURL('**/'+language+'/');
       await page.locator('h1').waitFor({state:'visible'});
       await page.waitForTimeout(1700);
@@ -80,7 +83,11 @@ try {
   for(const language of ['pl','en']){
     const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
     try{
-      const response=await page.goto('http://127.0.0.1:4173/'+language+'/');
+      const gateway=await page.goto('http://127.0.0.1:4173/');
+      assert.equal(gateway.status(),200);
+      assert.equal(new URL(page.url()).pathname,'/');
+      assert.equal(await page.locator('nav a').count(),2);
+      const [response]=await Promise.all([page.waitForNavigation(),page.locator('a[hreflang="'+language+'"]').click()]);
       assert.equal(response.status(),200);
       assert.equal(await page.locator('#root').getAttribute('data-prerendered'),'true');
       for(const selector of ['h1','#about h2','#expertise h2','#approach h2','#contact h2']){

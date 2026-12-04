@@ -1,0 +1,5 @@
+# WEB-IMP-02 — Global Experience
+Status: stacked nonproduction candidate; all cumulative release gates remain HOLD.
+Base c1a27f573e41321316f4718d42c7f6267db291a1: run 47395704328 quality SUCCESS, 24/24 node tests, 18/18 browser, Lighthouse mobile PL 99 EN 98, desktop 100 both, npm audit 0, current/dist Gitleaks 0, history 1 known finding FAIL. Production unchanged.
+WEB-TASK-02-01: static explicit gateway, no redirect, cookie, storage or automatic selection. Root self-canonical 200, reciprocal home hreflang and x-default, sitemap includes gateway. Removed legacy redirect CSP hash. No JS required. Original branding and neutral palette, existing favicon. Test both languages with JS on/off; actual host status verification pending.
+WEB-TASK-02-02/03 pending in this checkpoint. No production authorization.
