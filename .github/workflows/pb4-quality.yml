@@ -5,6 +5,11 @@ on:
       - main
       - 'work/pb4-web-imp-*'
       - '!work/*-diagnostic'
+  pull_request:
+    branches:
+      - main
+      - work/pb4-web-imp-07
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
