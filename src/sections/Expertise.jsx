@@ -14,7 +14,7 @@ export function Expertise({ text }) {
             <motion.article
               className="expertise-card"
               key={item.title}
-              initial={{ y: 24, opacity: 0 }}
+              initial={false}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: index * 0.08, ease }}

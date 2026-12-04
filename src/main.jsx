@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App'
 import './styles.css'
 
 const language = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'pl'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App language={language} />
-  </StrictMode>,
-)
+const root = document.getElementById('root')
+const buildYear = Number(root.dataset.buildYear) || new Date().getFullYear()
+const app = <StrictMode><App language={language} buildYear={buildYear} /></StrictMode>
+if (root.dataset.prerendered === 'true') hydrateRoot(root, app, {onRecoverableError(error){console.error('PB4 hydration error',error)}})
+else createRoot(root).render(app)

@@ -1,16 +1,16 @@
 {
   "name": "grzegorz-cieslik-portfolio",
   "private": true,
-  "version": "3.0.3",
+  "version": "3.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx && node scripts/prerender.mjs",
     "preview": "vite preview",
     "vercel-build": "npm run check:manifest && npm test && npm run build && npm run check:dist && npm run check:security",
     "test": "node --test scripts/*.test.mjs",
     "check:manifest": "node scripts/preflight.mjs --manifest-only",
-    "check:dist": "node scripts/check-dist.mjs",
+    "check:dist": "node scripts/check-dist.mjs && node scripts/check-ssg.mjs",
     "check": "node scripts/preflight.mjs && npm test && npm run build && npm run check:dist && npm run check:security",
     "check:security": "npm audit --audit-level=high"
   },

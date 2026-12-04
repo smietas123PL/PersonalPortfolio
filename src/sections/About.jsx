@@ -10,7 +10,7 @@ function EducationRows({ items, startIndex = 0 }) {
         <motion.article
           className="credential-row education-row"
           key={`${item.degree}-${item.years}`}
-          initial={{ y: 14, opacity: 0 }}
+          initial={false}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
@@ -37,7 +37,7 @@ function CertificationRows({ items, startIndex = 0 }) {
         <motion.article
           className="credential-row certification-row"
           key={`${item.name}-${item.issued}`}
-          initial={{ y: 14, opacity: 0 }}
+          initial={false}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: Math.min((startIndex + index) * 0.04, 0.2), ease }}
@@ -82,7 +82,7 @@ function Credentials({ text }) {
     <div className="credentials-block">
       <motion.div
         className="credentials-header"
-        initial={{ y: 24, opacity: 0 }}
+        initial={false}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease }}
@@ -143,7 +143,7 @@ export function About({ text }) {
         <div className="about-grid">
           <motion.div
             className="about-copy"
-            initial={{ y: 24, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
@@ -157,7 +157,7 @@ export function About({ text }) {
               <motion.div
                 className="fact-row"
                 key={label}
-                initial={{ y: 16, opacity: 0 }}
+                initial={false}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.6, delay: index * 0.06, ease }}

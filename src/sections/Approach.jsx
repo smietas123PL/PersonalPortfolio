@@ -10,7 +10,7 @@ export function Approach({ text }) {
         <div className="approach-intro">
           <SectionHeader kicker={text.kicker} title={text.title} />
           <motion.p
-            initial={{ y: 20, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, delay: 0.12, ease }}
@@ -24,7 +24,7 @@ export function Approach({ text }) {
             <motion.article
               className="step-row"
               key={title}
-              initial={{ y: 22, opacity: 0 }}
+              initial={false}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, delay: index * 0.07, ease }}

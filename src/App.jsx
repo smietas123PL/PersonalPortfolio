@@ -10,7 +10,7 @@ import { Proof } from './sections/Proof'
 import { Approach } from './sections/Approach'
 import { Contact } from './sections/Contact'
 
-export default function App({ language = 'pl' }) {
+export default function App({ language = 'pl', buildYear = new Date().getFullYear() }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const text = copy[language] || copy.pl
@@ -49,7 +49,7 @@ export default function App({ language = 'pl' }) {
       </main>
 
       <div inert={menuOpen ? true : undefined} aria-hidden={menuOpen ? 'true' : undefined}>
-        <Contact text={text.contact} />
+        <Contact text={text.contact} buildYear={buildYear} />
       </div>
     </MotionConfig>
   )

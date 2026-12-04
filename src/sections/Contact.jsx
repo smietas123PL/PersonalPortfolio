@@ -5,7 +5,7 @@ import { EMAIL, LINKEDIN_URL } from '../content'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Contact({ text }) {
+export function Contact({ text, buildYear }) {
   const [copied, setCopied] = useState(false)
 
   async function copyEmail() {
@@ -33,7 +33,7 @@ export function Contact({ text }) {
         <div className="contact-layout">
           <motion.div
             className="contact-heading"
-            initial={{ y: 28, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease }}
@@ -44,7 +44,7 @@ export function Contact({ text }) {
 
           <motion.div
             className="contact-card"
-            initial={{ y: 24, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
@@ -76,7 +76,7 @@ export function Contact({ text }) {
         </div>
 
         <div className="footer-meta">
-          <span>© {new Date().getFullYear()} {text.copyright}</span>
+          <span>© {buildYear} {text.copyright}</span>
           <span>{text.location}</span>
         </div>
       </div>

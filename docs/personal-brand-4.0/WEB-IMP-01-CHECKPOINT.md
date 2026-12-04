@@ -1,0 +1,6 @@
+# WEB-IMP-01 — Technical Foundation / checkpoint 01
+Status: experimental candidate / not accepted for release. Base 5fb137926b2368bb16a7f7ea463b9fe241b427a6 (WEB-IMP-00 HOLD).
+PO authorized parallel nonproduction implementation; no main merge or production promotion. Historical incident, rollback qualification, manual visual review and branch protection carry forward unchanged.
+WEB-TASK-01-01: use Vite client build + isolated SSR build, React renderToString/hydrateRoot. Vite manifest validates referenced assets, then removed from dist. No new dependencies. Static content visible before JS; mount-time video selection, reduced-motion poster only, deterministic footer year. Initial reveal animation disabled for static content to avoid invisible HTML; existing interaction animations retained. No copy changed.
+WEB-TASK-01-02/03/04: pending, except static poster foundation. Existing Proof temporarily retained during technical migration; remove in WEB-IMP-02 Homepage per DEC-004. Legacy root redirect retained until WEB-IMP-02. No new pages claimed. 
+Tests: Node 24, npm ci, static build, SSG gates, no-JS PL/EN, reduced motion and hydration smoke, full inherited scans and CI. Pending exact SHA evidence. No production authorization.

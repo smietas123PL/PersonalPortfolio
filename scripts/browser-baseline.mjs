@@ -16,6 +16,7 @@ try {
       const externalHosts=new Set();
       page.on('request',req=>{try {const u=new URL(req.url());if(/^https?:$/.test(u.protocol)&&u.hostname!=='127.0.0.1')externalHosts.add(u.hostname);}catch{}});
       page.on('pageerror',()=>errors.push('pageerror'));
+      page.on('console',msg=>{if(msg.type()==='error' && /hydrat|Minified React error #4(?:18|19|21|22|23|24|25)/i.test(msg.text()))errors.push('hydration-error')});
       try {
         const response=await page.goto('http://127.0.0.1:4173/'+language+'/',{waitUntil:'domcontentloaded',timeout:15000});
         assert.equal(response.status(),200);
@@ -25,6 +26,8 @@ try {
         await page.waitForTimeout(1700);
         const metrics=await page.evaluate(()=>({language:document.documentElement.lang,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:!!document.querySelector('h1')?.textContent?.trim(),nav:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null}));
         assert.equal(metrics.language,language);
+        assert.equal(await page.locator('#root').getAttribute('data-prerendered'),'true');
+        assert.equal(await page.locator('video').count(),0,'reduced motion must not load video');
         assert.ok(metrics.heading);
         assert.ok(metrics.scrollWidth<=metrics.viewport+1,'horizontal document overflow');
         const trigger=page.locator('.menu-pill');
@@ -51,6 +54,7 @@ try {
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference',locale:language==='pl'?'pl-PL':'en-US'});
     const errors=[];
     page.on('pageerror',()=>errors.push('pageerror'));
+      page.on('console',msg=>{if(msg.type()==='error' && /hydrat|Minified React error #4(?:18|19|21|22|23|24|25)/i.test(msg.text()))errors.push('hydration-error')});
     await page.addInitScript(()=>{window.__pb4CspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.__pb4CspViolations.push(e.effectiveDirective));});
     try {
       await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
@@ -72,6 +76,22 @@ try {
       console.log('PASS animated root and language navigation '+language);
     } catch(e) {failures++;console.error('FAIL animated root and language navigation '+language+' '+e.message.slice(0,200));}
     finally {await page.close();}
+  }
+  for(const language of ['pl','en']){
+    const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+    try{
+      const response=await page.goto('http://127.0.0.1:4173/'+language+'/');
+      assert.equal(response.status(),200);
+      assert.equal(await page.locator('#root').getAttribute('data-prerendered'),'true');
+      for(const selector of ['h1','#about h2','#expertise h2','#approach h2','#contact h2']){
+        const node=page.locator(selector).first();
+        assert.ok(await node.isVisible(),selector+' missing without JS');
+        assert.ok(await node.evaluate(e=>{for(let n=e;n;n=n.parentElement){if(Number(getComputedStyle(n).opacity)===0)return false}return true}),selector+' hidden');
+      }
+      assert.equal(await page.locator('video').count(),0);
+      console.log('PASS no JavaScript '+language);
+    } catch(e){failures++;console.error('FAIL no JavaScript '+language+' '+e.message.slice(0,200));}
+    finally{await page.close();}
   }
 } finally {await browser.close();}
 if(failures) process.exitCode=1;
