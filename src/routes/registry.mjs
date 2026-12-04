@@ -81,6 +81,26 @@ export const routes=Object.freeze([
     "layout": "contact",
     "title": "Contact",
     "description": "Connect with Grzegorz Cieślik about strategy, leadership, transformation and technology — email and LinkedIn."
+  },
+  {
+    "id": "approach-pl",
+    "language": "pl",
+    "path": "/pl/moje-podejscie/",
+    "file": "pl/moje-podejscie/index.html",
+    "partner": "approach-en",
+    "layout": "approach",
+    "title": "Moje podejście",
+    "description": "Integrated Value Framework — zasady przywództwa, cykl tworzenia wartości i sześć wymiarów wartości biznesowej."
+  },
+  {
+    "id": "approach-en",
+    "language": "en",
+    "path": "/en/my-approach/",
+    "file": "en/my-approach/index.html",
+    "partner": "approach-pl",
+    "layout": "approach",
+    "title": "My Approach",
+    "description": "The Integrated Value Framework — leadership principles, the value creation lifecycle and six dimensions of business value."
   }
 ].map(Object.freeze))
 export const indexableRoutes=Object.freeze([gateway,...routes])
@@ -92,7 +112,7 @@ export const partnerFor=route=>routeById(route.partner)
 export const absolute=path=>new URL(path,canonicalOrigin).href
 export const navigationFor=route=>['home','about','expertise','approach','contact'].map(id=>{
  const destination=routeFor(route.language,id)
- return {id,href:destination?.path??homeFor(route.language).path+'#approach',current:destination?.id===route.id}
+ return {id,href:destination.path,current:destination.id===route.id}
 })
 export function sitemap(){
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+indexableRoutes.map(r=>{
