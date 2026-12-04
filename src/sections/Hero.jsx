@@ -1,24 +1,27 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowDownIcon, ArrowUpRightIcon, LinkedInIcon } from '../icons'
-import { LINKEDIN_URL } from '../content'
-import { VideoBackground } from '../components/VideoBackground'
+import { ArrowDownIcon, ArrowUpRightIcon } from '../icons'
+import { VideoBackground, useVideoMode } from '../components/VideoBackground'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Hero({ text }) {
+export function Hero({ text, language, primaryHref='#approach' }) {
+  const mode=useVideoMode()
+  const [stopped,setStopped]=useState(false)
+  const label=language==='pl'?'Animacja tła':'Background animation'
   return (
     <section className="hero-shell" id="top">
-      <VideoBackground />
+      <VideoBackground mode={mode} stopped={stopped}/>
       <motion.div
         className="hero-content"
-        initial={{ y: 20, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.9, ease }}
       >
         <div className="hero-copy">
           <motion.p
             className="hero-eyebrow"
-            initial={{ y: 14, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.7, ease }}
           >
@@ -26,7 +29,7 @@ export function Hero({ text }) {
           </motion.p>
 
           <motion.h1
-            initial={{ y: 20, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.65, duration: 0.8, ease }}
           >
@@ -35,7 +38,7 @@ export function Hero({ text }) {
 
           <motion.p
             className="hero-lead"
-            initial={{ y: 16, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.82, duration: 0.8, ease }}
           >
@@ -44,21 +47,21 @@ export function Hero({ text }) {
 
           <motion.div
             className="hero-actions"
-            initial={{ y: 16, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.98, duration: 0.8, ease }}
           >
-            <a className="button button-primary" href="#contact">
+            <a className="button button-primary" href={primaryHref}>
               {text.primary}
-              <ArrowDownIcon size={15} aria-hidden="true" />
-            </a>
-            <a className="button button-secondary" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-              <LinkedInIcon size={16} aria-hidden="true" />
-              {text.secondary}
-              <ArrowUpRightIcon size={14} aria-hidden="true" />
+              <ArrowUpRightIcon size={15} aria-hidden="true" />
             </a>
           </motion.div>
 
+          <div className="motion-control-slot">
+            {mode&&<button type="button" className="motion-control" aria-pressed={!stopped} onClick={()=>setStopped(value=>!value)}>
+              <span aria-hidden="true">{stopped?'▶':'Ⅱ'}</span><span>{label}</span>
+            </button>}
+          </div>
         </div>
 
         <div className="hero-bottom">

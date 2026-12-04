@@ -3,3 +3,11 @@ dist/
 .vercel/
 *.log
 .DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.pb4-ssg/
+.pb4-content/
+src/generated/

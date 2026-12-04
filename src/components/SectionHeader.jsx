@@ -6,7 +6,7 @@ export function SectionHeader({ kicker, title, inverted = false }) {
   return (
     <motion.div
       className={`section-header${inverted ? ' is-inverted' : ''}`}
-      initial={{ y: 24, opacity: 0 }}
+      initial={false}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.8, ease }}

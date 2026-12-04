@@ -4,3 +4,10 @@ dist
 .vercel
 *.log
 .DS_Store
+.env
+.env.*
+**/.env
+**/.env.*
+.pb4-ssg
+.pb4-content
+src/generated

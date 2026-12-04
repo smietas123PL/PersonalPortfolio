@@ -1,39 +1,40 @@
 import { forwardRef } from 'react'
 import { motion } from 'motion/react'
 import { BrandMark, PlusIcon } from '../icons'
+import { languages, homeFor, partnerFor, navigationFor } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 
-const languageUrls = {
-  pl: '/pl/',
-  en: '/en/',
-}
 
 export const Navbar = forwardRef(function Navbar(
-  { language, menuOpen, setMenuOpen, text },
+  { route, language, menuOpen, setMenuOpen, text },
   menuButtonRef,
 ) {
   return (
     <motion.header
       className="navbar"
-      initial={{ y: -16, opacity: 0 }}
+      inert={menuOpen?true:undefined}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease }}
     >
       <div className="nav-left">
-        <a className="brand" href="#top" aria-label={text.home}>
+        <a className="brand" href={homeFor(language).path} aria-label={text.home}>
           <BrandMark />
           <span className="brand-name">Grzegorz Cieślik</span>
           <span className="brand-name-mobile">GC</span>
         </a>
       </div>
 
+      <nav className="desktop-navigation" aria-label={text.primaryNavigation} inert={menuOpen?true:undefined}>
+        {navigationFor(route).map(item=><a key={item.id} href={item.href} aria-current={item.current?'page':undefined}>{item.id==='home'?text.homeLabel:text[item.id]}</a>)}
+      </nav>
       <div className="nav-right">
         <div className="language-switch" role="group" aria-label={text.language}>
           {['pl', 'en'].map((code) => (
             <a
               key={code}
-              href={languageUrls[code]}
+              href={code===language?route.path:partnerFor(route).path}
               className={language === code ? 'is-active' : ''}
               aria-current={language === code ? 'page' : undefined}
               lang={code}

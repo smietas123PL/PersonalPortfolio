@@ -1,39 +1,42 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, LinkedInIcon, MailIcon } from '../icons'
 import { EMAIL, LINKEDIN_URL } from '../content'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Contact({ text }) {
-  const [copied, setCopied] = useState(false)
-
+export function Contact({ text, buildYear, standalone=false }) {
+  const [status,setStatus]=useState('idle')
+  const timer=useRef(null)
+  useEffect(()=>()=>window.clearTimeout(timer.current),[])
+  const copied=status==='success'
+  const Wrapper=standalone?'section':'footer'
   async function copyEmail() {
+    window.clearTimeout(timer.current)
+    let success=false
     try {
-      await navigator.clipboard.writeText(EMAIL)
-    } catch {
-      const input = document.createElement('textarea')
-      input.value = EMAIL
-      input.setAttribute('readonly', '')
-      input.style.position = 'fixed'
-      input.style.opacity = '0'
-      document.body.appendChild(input)
-      input.select()
-      document.execCommand('copy')
-      input.remove()
+      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(EMAIL);success=true}
+    } catch {}
+    if(!success){
+      const active=document.activeElement
+      const input=document.createElement('textarea')
+      try{
+        input.value=EMAIL;input.setAttribute('readonly','');input.style.position='fixed';input.style.opacity='0'
+        document.body.appendChild(input);input.select()
+        success=document.execCommand('copy')===true
+      }catch{}finally{input.remove();active?.focus?.()}
     }
-
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1800)
+    setStatus(success?'success':'error')
+    timer.current=window.setTimeout(()=>setStatus('idle'),4000)
   }
 
   return (
-    <footer className="contact-section" id="contact">
+    <Wrapper className="contact-section" id="contact">
       <div className="section-inner contact-inner">
         <div className="contact-layout">
           <motion.div
             className="contact-heading"
-            initial={{ y: 28, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease }}
@@ -44,7 +47,7 @@ export function Contact({ text }) {
 
           <motion.div
             className="contact-card"
-            initial={{ y: 24, opacity: 0 }}
+            initial={false}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
@@ -66,6 +69,7 @@ export function Contact({ text }) {
                   <ArrowUpRightIcon size={15} aria-hidden="true" />
                 </a>
               </div>
+              <p role="status" aria-live="polite" className="clipboard-feedback">{status==='success'?text.copied:status==='error'?text.copyError:''}</p>
             </div>
 
             <div className="contact-email-row">
@@ -75,11 +79,11 @@ export function Contact({ text }) {
           </motion.div>
         </div>
 
-        <div className="footer-meta">
-          <span>© {new Date().getFullYear()} {text.copyright}</span>
+        {!standalone && <div className="footer-meta">
+          <span>© {buildYear} {text.copyright}</span>
           <span>{text.location}</span>
-        </div>
+        </div>}
       </div>
-    </footer>
+    </Wrapper>
   )
 }

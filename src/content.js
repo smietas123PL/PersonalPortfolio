@@ -7,9 +7,6 @@ import scrumStudyLogo from './assets/logos/scrumstudy-crop.png'
 import apmgLogo from './assets/logos/apmg-crop.png'
 import axelosLogo from './assets/logos/axelos-crop.png'
 import ckeLogo from './assets/logos/cke-crop.png'
-import presenseProject from './assets/projects/presense-roadmap.webp'
-import aiAgentsProject from './assets/projects/ai-agents-team.webp'
-import financeDashboardProject from './assets/projects/finance-dashboard.webp'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/grzegorz-cie%C5%9Blik-57751590/'
 export const EMAIL = 'kontakt@gregcieslik.pl'
@@ -18,10 +15,11 @@ export const copy = {
   pl: {
     nav: {
       menu: 'Menu',
+      homeLabel: 'Strona główna',
       about: 'O mnie',
-      expertise: 'Obszar działania',
-      proof: 'Dowody wdrożeniowe',
-      approach: 'Podejście',
+      expertise: 'Kompetencje',
+      approach: 'Moje podejście',
+      insights: 'Artykuły',
       contact: 'Kontakt',
       linkedin: 'LinkedIn',
       close: 'Zamknij menu',
@@ -200,46 +198,6 @@ export const copy = {
         },
       ],
     },
-    proof: {
-      kicker: 'Dowody wdrożeniowe',
-      title: 'Od koncepcji do konkretnego artefaktu.',
-      lead:
-        'Wybrane materiały pokazujące, jak przekładam strategię AI na architekturę rozwiązania, model pracy i plan wdrożenia. Zakres publiczny obejmuje wyłącznie informacje odpowiednie dla portfolio.',
-      view: 'Zobacz materiał',
-      previous: 'Poprzedni projekt',
-      next: 'Następny projekt',
-      note:
-        'Materiały koncepcyjne i wdrożeniowe. Szczegóły organizacyjne oraz dane wrażliwe pozostają poza zakresem publicznym.',
-      projects: [
-        {
-          title: 'PreSense - plan wdrożeniowy 2027',
-          eyebrow: 'Koncepcja wdrożeniowa · AI + operacje',
-          description:
-            'Czteroetapowa mapa przejścia od strategii i przygotowania, przez integrację i pilotaż, do skalowania rozwiązania AI wspierającego predykcję, alerty i automatyzację operacji.',
-          tags: ['Strategia i KPI', 'Integracja danych', 'Pilotaż i skalowanie'],
-          image: presenseProject,
-          imageAlt: 'Angielska koncepcja wdrożeniowa PreSense z planem etapów na 2027 rok',
-        },
-        {
-          title: 'AI Agents Team - website building',
-          eyebrow: 'Prototyp platformy · multi-agent workflow',
-          description:
-            'Koncepcja orkiestracji wyspecjalizowanych agentów AI odpowiedzialnych za strategię, UX/UI, treść, frontend, backend, QA, SEO i publikację strony, od briefu do wdrożenia.',
-          tags: ['Orkiestracja agentów', 'Human-in-the-loop', 'QA i publikacja'],
-          image: aiAgentsProject,
-          imageAlt: 'Angielski dashboard zespołu agentów AI budujących stronę internetową',
-        },
-        {
-          title: 'Finance dashboard',
-          eyebrow: 'Agent AI · analityka finansowa',
-          description:
-            'Koncepcja agenta finansowego łączącego monitoring KPI, prognozy, scenariusze, alerty ryzyka i rekomendacje zarządcze w jednym dashboardzie wspierającym decyzje w czasie rzeczywistym.',
-          tags: ['Monitoring KPI', 'Forecast i scenariusze', 'Alerty i rekomendacje'],
-          image: financeDashboardProject,
-          imageAlt: 'Angielska koncepcja agenta AI i zaawansowanego dashboardu finansowego',
-        },
-      ],
-    },
     approach: {
       kicker: 'Podejście',
       title: 'Mniej prezentacji. Więcej wartości na produkcji.',
@@ -269,10 +227,11 @@ export const copy = {
   en: {
     nav: {
       menu: 'Menu',
+      homeLabel: 'Home',
       about: 'About',
       expertise: 'Expertise',
-      proof: 'Implementation proof',
-      approach: 'Approach',
+      approach: 'My approach',
+      insights: 'Insights',
       contact: 'Contact',
       linkedin: 'LinkedIn',
       close: 'Close menu',
@@ -448,46 +407,6 @@ export const copy = {
           description:
             'I clarify ownership, priorities and collaboration so technology consistently delivers a business outcome.',
           points: ['Operating model', 'Product and delivery', 'High-performing teams'],
-        },
-      ],
-    },
-    proof: {
-      kicker: 'Implementation proof',
-      title: 'From an idea to a tangible delivery artefact.',
-      lead:
-        'Selected materials showing how I translate an AI strategy into solution architecture, an operating model and an implementation plan. The public scope includes only information suitable for a portfolio.',
-      view: 'View artefact',
-      previous: 'Previous project',
-      next: 'Next project',
-      note:
-        'Concept and implementation materials. Organisational details and sensitive data remain outside the public scope.',
-      projects: [
-        {
-          title: 'PreSense - 2027 implementation roadmap',
-          eyebrow: 'Implementation concept · AI + operations',
-          description:
-            'A four-stage roadmap moving from strategy and preparation through integration and pilot delivery to scaling an AI solution for prediction, intelligent alerts and operational automation.',
-          tags: ['Strategy and KPIs', 'Data integration', 'Pilot and scale'],
-          image: presenseProject,
-          imageAlt: 'English PreSense implementation concept with a four-stage roadmap for 2027',
-        },
-        {
-          title: 'AI Agents Team - website building',
-          eyebrow: 'Platform prototype · multi-agent workflow',
-          description:
-            'A concept for orchestrating specialised AI agents responsible for strategy, UX/UI, content, frontend, backend, QA, SEO and publishing, from the initial brief to deployment.',
-          tags: ['Agent orchestration', 'Human-in-the-loop', 'QA and publishing'],
-          image: aiAgentsProject,
-          imageAlt: 'English dashboard of an AI agent team building and deploying a website',
-        },
-        {
-          title: 'Finance dashboard',
-          eyebrow: 'AI agent · financial analytics',
-          description:
-            'A financial-agent concept combining KPI monitoring, forecasts, scenarios, risk alerts and management recommendations in one dashboard supporting real-time decisions.',
-          tags: ['KPI monitoring', 'Forecast and scenarios', 'Alerts and recommendations'],
-          image: financeDashboardProject,
-          imageAlt: 'English concept of an AI agent and an advanced financial dashboard',
         },
       ],
     },

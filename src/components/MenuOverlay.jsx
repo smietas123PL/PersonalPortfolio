@@ -2,20 +2,15 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRightIcon, LinkedInIcon } from '../icons'
 import { LINKEDIN_URL } from '../content'
+import { navigationFor } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function MenuOverlay({ open, onClose, text, triggerRef }) {
+export function MenuOverlay({ open, onClose, text, triggerRef, route }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
-  const links = [
-    ['#about', text.about],
-    ['#expertise', text.expertise],
-    ['#proof', text.proof],
-    ['#approach', text.approach],
-    ['#contact', text.contact],
-  ]
+  const links = navigationFor(route).map(item=>[item.href,item.id==='home'?text.homeLabel:text[item.id],item.current])
 
   useEffect(() => {
     if (!open) return undefined
@@ -37,7 +32,10 @@ export function MenuOverlay({ open, onClose, text, triggerRef }) {
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (!dialogRef.current.contains(document.activeElement)) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -86,10 +84,11 @@ export function MenuOverlay({ open, onClose, text, triggerRef }) {
             </button>
 
             <nav className="menu-panel" aria-label={text.primaryNavigation}>
-              {links.map(([href, label], index) => (
+              {links.map(([href, label, current], index) => (
                 <motion.a
                   key={href}
                   href={href}
+                  aria-current={current?'page':undefined}
                   onClick={onClose}
                   initial={{ y: 18, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
