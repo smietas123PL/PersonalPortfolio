@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -27,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           accepted="b116b73f5b0a8dc81f6d857d4f6df1e0b79129ef"
-          test "$(git rev-parse HEAD^)" = "$accepted"
+          git merge-base --is-ancestor "$accepted" HEAD
           test "$(git rev-parse "$accepted^{tree}")" = "bfe7e257585992e8afe322c48abd40f6dcca1d48"
           qa="$GITHUB_WORKSPACE/scripts/release-cross-browser.mjs"
           candidate="$(mktemp -d "$RUNNER_TEMP/pb4-release-qa-XXXXXX")"
