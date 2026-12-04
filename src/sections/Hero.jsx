@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import { ArrowDownIcon } from '../icons'
+import { ArrowDownIcon, ArrowUpRightIcon } from '../icons'
 import { VideoBackground } from '../components/VideoBackground'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Hero({ text }) {
+export function Hero({ text, primaryHref='#approach' }) {
   return (
     <section className="hero-shell" id="top">
       <VideoBackground />
@@ -47,9 +47,9 @@ export function Hero({ text }) {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.98, duration: 0.8, ease }}
           >
-            <a className="button button-primary" href="#approach">
+            <a className="button button-primary" href={primaryHref}>
               {text.primary}
-              <ArrowDownIcon size={15} aria-hidden="true" />
+              <ArrowUpRightIcon size={15} aria-hidden="true" />
             </a>
           </motion.div>
 

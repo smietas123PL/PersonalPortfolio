@@ -3,7 +3,7 @@ import { SectionHeader } from '../components/SectionHeader'
 
 const ease = [0.16, 1, 0.3, 1]
 
-export function Approach({ text }) {
+export function Approach({ text, actions }) {
   return (
     <section className="approach-section" id="approach">
       <div className="section-inner">
@@ -34,6 +34,7 @@ export function Approach({ text }) {
             </motion.article>
           ))}
         </div>
+        {actions}
       </div>
     </section>
   )

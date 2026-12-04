@@ -44,6 +44,16 @@
       "source": "/en/contact",
       "destination": "/en/contact/",
       "permanent": true
+    },
+    {
+      "source": "/pl/moje-podejscie",
+      "destination": "/pl/moje-podejscie/",
+      "permanent": true
+    },
+    {
+      "source": "/en/my-approach",
+      "destination": "/en/my-approach/",
+      "permanent": true
     }
   ],
   "headers": [

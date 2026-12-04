@@ -35,7 +35,7 @@ try {
         assert.equal(await page.locator('.executive-stats dd').count(),3);
         assert.equal(await page.locator('.expertise-card').count(),6);
         assert.equal(await page.locator('.step-row').count(),6);
-        assert.equal(await page.locator('.hero-actions a').getAttribute('href'),'#approach');
+        assert.equal(await page.locator('.hero-actions a').getAttribute('href'),language==='pl'?'/pl/moje-podejscie/':'/en/my-approach/');
         assert.equal(await page.locator('.desktop-navigation').isVisible(),width>=1200);
         assert.equal(await page.locator('a[href="#proof"]').count(),0);
         assert.ok(metrics.scrollWidth<=metrics.viewport+1,'horizontal document overflow');
@@ -138,6 +138,14 @@ try {
         }else if(route.layout==='expertise'){
           assert.equal(await page.locator('.pillar-challenge').count(),6);
           assert.equal(await page.locator('.pillar-outcome').count(),6);
+        }else if(route.layout==='approach'){
+          assert.equal(await page.locator('.framework-layer').count(),3);
+          assert.equal(await page.locator('.framework-item').count(),18);
+          assert.equal(await page.locator('.framework-indicator').count(),6);
+          for(const id of ['principles','lifecycle','dimensions'])assert.equal(await page.locator('#'+id+' .framework-item').count(),6);
+          await page.locator('.framework-map a[href="#dimensions"]').click();
+          assert.equal(new URL(page.url()).hash,'#dimensions');
+          assert.ok(await page.locator('#dimensions h2').isVisible());
         }else if(route.layout==='contact'){
           assert.ok(await page.locator('main a[href="mailto:kontakt@gregcieslik.pl"]').count()>0);
           assert.equal(await page.locator('main form').count(),0);
@@ -172,6 +180,7 @@ try {
     assert.ok(await page.locator('h1').isVisible());
     assert.ok(await page.locator('.nojs-navigation').isVisible());
     assert.ok(await page.locator('main').isVisible());
+    if(route.layout==='approach'){assert.equal(await page.locator('.framework-item').count(),18);assert.ok(await page.locator('#dimensions h2').isVisible());}
     assert.equal(await page.locator('.language-switch a[lang="'+partnerFor(route).language+'"]').getAttribute('href'),partnerFor(route).path);
     console.log('PASS identity no JavaScript '+route.path)
    }catch(e){failures++;console.error('FAIL identity no JavaScript '+route.path+' '+e.message.slice(0,200))}
