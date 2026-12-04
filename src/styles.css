@@ -1366,7 +1366,7 @@ footer {
 .video-wrap video { position: absolute; inset: 0; opacity: 0; }
 .video-wrap video.is-playing { opacity: 1; }
 
-.nojs-navigation { position: relative; z-index: 81; padding: 5rem var(--page-gutter) 0.75rem; background: var(--surface-light); }
+.nojs-navigation { position: relative; z-index: 1; padding: 5rem var(--page-gutter) 0.75rem; background: var(--surface-light); }
 .nojs-navigation a { display: inline-block; padding: .5rem; text-decoration: underline; }
 
 /* PB4 homepage: original palette, type and spacing. */
