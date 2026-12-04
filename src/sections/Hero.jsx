@@ -1,6 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowDownIcon, ArrowUpRightIcon, LinkedInIcon } from '../icons'
-import { LINKEDIN_URL } from '../content'
+import { ArrowDownIcon } from '../icons'
 import { VideoBackground } from '../components/VideoBackground'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -48,14 +47,9 @@ export function Hero({ text }) {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.98, duration: 0.8, ease }}
           >
-            <a className="button button-primary" href="#contact">
+            <a className="button button-primary" href="#approach">
               {text.primary}
               <ArrowDownIcon size={15} aria-hidden="true" />
-            </a>
-            <a className="button button-secondary" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-              <LinkedInIcon size={16} aria-hidden="true" />
-              {text.secondary}
-              <ArrowUpRightIcon size={14} aria-hidden="true" />
             </a>
           </motion.div>
 

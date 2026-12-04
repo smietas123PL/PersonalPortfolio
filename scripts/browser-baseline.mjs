@@ -29,11 +29,21 @@ try {
         assert.equal(await page.locator('#root').getAttribute('data-prerendered'),'true');
         assert.equal(await page.locator('video').count(),0,'reduced motion must not load video');
         assert.ok(metrics.heading);
+        assert.equal(await page.locator('#proof,.proof-slider-shell').count(),0);
+        assert.equal(await page.locator('.challenge-card').count(),4);
+        assert.equal(await page.locator('.executive-stats dd').count(),3);
+        assert.equal(await page.locator('.expertise-card').count(),6);
+        assert.equal(await page.locator('.step-row').count(),6);
+        assert.equal(await page.locator('.hero-actions a').getAttribute('href'),'#approach');
+        assert.equal(await page.locator('.desktop-navigation').isVisible(),width>=1200);
+        assert.equal(await page.locator('a[href="#proof"]').count(),0);
         assert.ok(metrics.scrollWidth<=metrics.viewport+1,'horizontal document overflow');
         const trigger=page.locator('.menu-pill');
         await trigger.click();
         await page.locator('[role="dialog"]').waitFor({state:'visible'});
         assert.equal(await trigger.getAttribute('aria-expanded'),'true');
+        assert.equal(await page.locator('.menu-panel a:not(.menu-linkedin)').count(),5);
+        assert.equal(await page.locator('.menu-panel a[href="#proof"]').count(),0);
         await page.keyboard.press('Escape');
         await page.locator('[role="dialog"]').waitFor({state:'detached'});
         assert.equal(await trigger.getAttribute('aria-expanded'),'false');
@@ -90,7 +100,7 @@ try {
       const [response]=await Promise.all([page.waitForNavigation(),page.locator('a[hreflang="'+language+'"]').click()]);
       assert.equal(response.status(),200);
       assert.equal(await page.locator('#root').getAttribute('data-prerendered'),'true');
-      for(const selector of ['h1','#about h2','#expertise h2','#approach h2','#contact h2']){
+      for(const selector of ['h1','#challenges h2','#about h2','#expertise h2','#approach h2','#contact h2']){
         const node=page.locator(selector).first();
         assert.ok(await node.isVisible(),selector+' missing without JS');
         assert.ok(await node.evaluate(e=>{for(let n=e;n;n=n.parentElement){if(Number(getComputedStyle(n).opacity)===0)return false}return true}),selector+' hidden');

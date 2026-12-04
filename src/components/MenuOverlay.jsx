@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRightIcon, LinkedInIcon } from '../icons'
 import { LINKEDIN_URL } from '../content'
+import { homeNavigation } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -9,13 +10,7 @@ const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabi
 export function MenuOverlay({ open, onClose, text, triggerRef }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
-  const links = [
-    ['#about', text.about],
-    ['#expertise', text.expertise],
-    ['#proof', text.proof],
-    ['#approach', text.approach],
-    ['#contact', text.contact],
-  ]
+  const links = homeNavigation.map(item=>[item.href,item.id==='home'?text.homeLabel:text[item.id]])
 
   useEffect(() => {
     if (!open) return undefined
