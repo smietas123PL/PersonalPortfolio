@@ -14,6 +14,7 @@ import { frameworkCopy } from './framework-copy.mjs'
 import { Contact } from './sections/Contact'
 import { InsightsList, ArticlePage } from './sections/Insights'
 import { insightLabels } from './routes/insights.mjs'
+import { PrivacyPage } from './sections/PrivacyPage'
 import { routeFor } from './routes/registry.mjs'
 
 const Actions=({children})=><div className="page-actions">{children}</div>
@@ -47,6 +48,8 @@ export default function App({route,articleHtml,buildYear=new Date().getFullYear(
    page=<><PageIntro text={{kicker:label.caption,title:label.title,lead:label.description}}/><InsightsList language={language}/></>;break
   case 'article':
    page=<ArticlePage route={route} html={articleHtml}/>;break
+  case 'privacy':
+   page=<PrivacyPage language={language}/>;break
   case 'contact':
    page=<><PageIntro text={identity.contact}/><Contact text={contact} standalone buildYear={buildYear}/></>;break
   default:throw Error('Unknown layout '+route.layout)

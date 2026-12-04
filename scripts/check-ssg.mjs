@@ -47,10 +47,13 @@ for(const route of routes){
   assert.ok(html.includes('https://www.linkedin.com/sharing/share-offsite/'))
   assert.equal((html.match(/ download=""/g)||[]).length,article.resources?.length??0)
   for(const asset of [article.cover,...(article.media??[]),...(article.resources??[])].filter(Boolean))assert.ok(existsSync('dist/media/articles/'+article.id+'/'+asset.path))
+ }else if(route.layout==='privacy'){
+  assert.ok(html.includes('class="privacy-content"')&&html.includes('mailto:kontakt@gregcieslik.pl'))
  }else if(route.layout==='contact'){
   assert.ok(html.includes('mailto:kontakt@gregcieslik.pl')&&html.includes('class="clipboard-feedback"'))
   assert.ok(!/<form(?:\s|>)/.test(html))
  }
+ assert.ok(html.includes('class="footer-privacy"')&&html.includes('href="'+(route.language==='pl'?'/pl/prywatnosc/':'/en/privacy/')+'"'))
  console.log('PASS static route '+route.path)
 }
 assert.ok(!existsSync('dist/.vite')&&!existsSync('dist/entry-server.js')&&!existsSync('.pb4-ssg'))

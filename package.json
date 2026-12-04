@@ -1,7 +1,7 @@
 {
   "name": "grzegorz-cieslik-portfolio",
   "private": true,
-  "version": "3.5.0",
+  "version": "3.6.0",
   "type": "module",
   "scripts": {
     "dev": "npm run prepare:content && vite",
@@ -10,7 +10,7 @@
     "vercel-build": "npm run check:manifest && npm test && npm run build && npm run check:dist && npm run check:security",
     "test": "npm run prepare:content && node --test scripts/*.test.mjs",
     "check:manifest": "node scripts/preflight.mjs --manifest-only",
-    "check:dist": "node scripts/check-dist.mjs && node scripts/check-ssg.mjs",
+    "check:dist": "node scripts/check-dist.mjs && node scripts/check-ssg.mjs && node scripts/check-discoverability.mjs",
     "check": "node scripts/preflight.mjs && npm test && npm run build && npm run check:dist && npm run check:security",
     "check:security": "npm audit --audit-level=high",
     "validate:content": "node scripts/validate-content.mjs",

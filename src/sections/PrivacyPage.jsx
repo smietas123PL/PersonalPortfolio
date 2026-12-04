@@ -1,0 +1,28 @@
+import { PageIntro } from '../components/PageIntro'
+import { EMAIL } from '../content'
+const copy={
+ pl:{intro:{kicker:'Informacje',title:'Polityka prywatności',lead:'Informacje o przetwarzaniu danych w związku z korzystaniem ze strony i kontaktem z jej właścicielem.'},sections:[
+ ['Administrator i kontakt','Administratorem danych związanych z prowadzeniem tej strony jest Grzegorz Cieślik. W sprawach prywatności skontaktuj się przez adres e-mail wskazany poniżej.'],
+ ['Hosting i bezpieczeństwo','Strona jest hostowana przez Vercel. Obsługa żądań HTTP może wymagać przetwarzania adresu IP, informacji o przeglądarce, czasu i adresu żądania oraz danych diagnostycznych. Dane techniczne służą dostarczaniu strony, zapewnianiu bezpieczeństwa i diagnozowaniu błędów.'],
+ ['Analityka i pamięć urządzenia','W tej wersji kod strony nie uruchamia skryptów analitycznych, reklamowych ani profilujących. Nie zapisuje własnych plików cookie ani identyfikatorów w pamięci przeglądarki. Wybór języka nie jest zapamiętywany. Odrębne techniczne mechanizmy hostingu, np. ochrona wersji testowych, mogą stosować własne środki.'],
+ ['Kontakt i cele przetwarzania','Jeśli napiszesz e-mail, przekazane dane i treść wiadomości mogą być przetwarzane w celu odpowiedzi, prowadzenia korespondencji oraz ochrony uzasadnionych interesów. Strona nie zawiera formularza kontaktowego ani systemu kont. Podanie danych w korespondencji jest dobrowolne.'],
+ ['Podstawy i okres przechowywania','Dane techniczne i korespondencja mogą być przetwarzane w oparciu o prawnie uzasadniony interes związany z bezpieczeństwem strony i obsługą kontaktu (art. 6 ust. 1 lit. f RODO), a w odpowiednich sytuacjach także w celu podjęcia działań na żądanie przed zawarciem umowy lub wykonania obowiązku prawnego. Okres zależy od celu, konieczności obsługi sprawy, wymogów prawnych i konfiguracji dostawców.'],
+ ['Dostawcy i przekazywanie danych','Dostawca hostingu i dostawcy poczty mogą przetwarzać dane niezbędne do świadczenia usług. Vercel opisuje możliwość przetwarzania danych poza EOG oraz mechanizmy ochrony w swoim Data Processing Addendum.'],
+ ['Twoje prawa','Zależnie od podstawy i okoliczności przetwarzania przysługuje prawo dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia danych, sprzeciwu oraz skargi do organu nadzorczego (w Polsce: Prezesa UODO). W sprawach realizacji praw skorzystaj z kontaktu poniżej. Kod strony nie podejmuje decyzji wywołujących skutki prawne w sposób zautomatyzowany.'],
+ ['Linki zewnętrzne','Przejście na LinkedIn lub inne zewnętrzne witryny podlega zasadom prywatności ich operatorów. Strona nie osadza widgetów LinkedIn.']
+ ],contact:'Kontakt w sprawie prywatności',provider:'Informacje dostawcy hostingu'},
+ en:{intro:{kicker:'Information',title:'Privacy notice',lead:'Information about data processing when visiting this website or contacting its owner.'},sections:[
+ ['Controller and contact','Grzegorz Cieślik is the controller of data associated with operating this website. For privacy enquiries, use the email address below.'],
+ ['Hosting and security','The website is hosted by Vercel. Handling HTTP requests may involve processing IP addresses, browser information, request times and URLs, and diagnostic data. Technical data supports delivery, security and troubleshooting.'],
+ ['Analytics and device storage','This version of the website code does not run analytics, advertising or profiling scripts. It does not set its own cookies or store identifiers in the browser. Language selection is not remembered. Separate hosting security mechanisms, such as preview protection, may use their own technical measures.'],
+ ['Correspondence and purposes','If you send an email, the information and message content you provide may be processed to respond, manage correspondence and protect legitimate interests. The website has no contact form or accounts. Providing information in correspondence is voluntary.'],
+ ['Legal bases and retention','Technical data and correspondence may be processed on the basis of legitimate interests in website security and responding to enquiries (GDPR Article 6(1)(f)), and where applicable for pre-contractual steps requested by you or compliance with legal obligations. Retention depends on the purpose, the need to resolve the matter, legal requirements and provider configuration.'],
+ ['Providers and transfers','Hosting and email providers may process data necessary to deliver their services. Vercel describes possible processing outside the EEA and relevant safeguards in its Data Processing Addendum.'],
+ ['Your rights','Depending on the basis and circumstances, you may have rights of access, rectification, erasure, restriction, portability, objection and complaint to a supervisory authority (in Poland: the President of the Personal Data Protection Office). Use the contact below to exercise your rights. The website code does not make automated decisions with legal effects.'],
+ ['External links','Visiting LinkedIn or other external websites is subject to their operators’ privacy terms. This website does not embed LinkedIn widgets.']
+ ],contact:'Privacy contact',provider:'Hosting provider information'}
+}
+export function PrivacyPage({language}){
+ const text=copy[language]
+ return <><PageIntro text={text.intro}/><article className="privacy-content">{text.sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}<h2>{text.contact}</h2><p><a href={'mailto:'+EMAIL}>{EMAIL}</a></p><h2>{text.provider}</h2><p><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel Privacy Notice</a> · <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener noreferrer">Data Processing Addendum</a></p></article></>
+}

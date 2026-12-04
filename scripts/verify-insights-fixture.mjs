@@ -6,8 +6,8 @@ import {articles} from '../src/generated/articles.mjs'
 import {routes,partnerFor,sitemap} from '../src/routes/registry.mjs'
 assert.equal(process.env.PB4_ISOLATED_FIXTURE,'1')
 assert.deepEqual(articles.map(a=>a.id),['sample-new','sample-a','sample-z','sample-old'])
-assert.equal(routes.length,20)
-assert.equal((sitemap().match(/<loc>/g)||[]).length,21)
+assert.equal(routes.length,22)
+assert.equal((sitemap().match(/<loc>/g)||[]).length,23)
 assert.ok(!sitemap().includes('never-publish'))
 assert.ok(!existsSync('dist/media/articles/never-publish')&&!existsSync('dist/media/articles/sample-new/media/unlisted.png'))
 const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)])

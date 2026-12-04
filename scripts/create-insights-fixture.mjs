@@ -9,7 +9,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
 const add=(id,date,cover=false)=>{
  const base=resolve('content/articles',id)
  mkdirSync(join(base,'media'),{recursive:true});mkdirSync(join(base,'resources'),{recursive:true})
- const metadata={schemaVersion:1,id,status:'published',publishedAt:date,locales:{pl:{slug:id+'-pl',title:'Fixture '+id+' PL',description:'Test PL',excerpt:'Fragment PL',body:'pl.md'},en:{slug:id+'-en',title:'Fixture '+id+' EN',description:'Test EN',excerpt:'Excerpt EN',body:'en.md'}}}
+ const metadata={schemaVersion:1,id,status:'published',publishedAt:date,locales:{pl:{slug:id+'-pl',title:'Fixture '+id+' PL',description:'Test PL '+id,excerpt:'Fragment PL',body:'pl.md'},en:{slug:id+'-en',title:'Fixture '+id+' EN',description:'Test EN '+id,excerpt:'Excerpt EN',body:'en.md'}}}
  const asset=(path,bytes)=>{writeFileSync(join(base,path),bytes);approvals[id+'/'+path]={sha256:createHash('sha256').update(bytes).digest('hex'),reviewed:true,reviewedBy:'isolated synthetic fixture only'}}
  if(cover){
   metadata.cover={path:'media/cover.png',alt:{pl:'Okładka',en:'Cover'},caption:{pl:'Podpis okładki',en:'Cover caption'}}
