@@ -5,6 +5,9 @@ on:
       - main
       - 'work/pb4-web-imp-*'
       - '!work/*-diagnostic'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -92,6 +95,10 @@ jobs:
       - name: Install pinned secret scanner
         run: |
           GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+      - name: Test narrow historical risk policy
+        run: python scripts/test-history-risk-policy.py
+      - name: Fetch advertised PR history (read only)
+        run: git fetch --no-tags origin '+refs/pull/*:refs/remotes/pb4-pr/*'
       - name: Scan current tree and history (no raw findings in logs)
         shell: bash
         run: |
@@ -116,16 +123,36 @@ jobs:
           "$scanner" git --log-opts="--all" --redact=100 --exit-code 23 --report-format json --report-path "$temp/history.json" >"$temp/history.log" 2>&1
           history=$?
           set -e
-          python - "$temp" "$current" "$history" <<'PY'
-          import json, pathlib, sys
-          root=pathlib.Path(sys.argv[1])
-          for name, code in zip(('current','history'), map(int,sys.argv[2:])):
-              p=root/(name+'.json')
-              findings=json.loads(p.read_text()) if p.exists() else []
-              # Only counts and allowlisted classification; never source content, token, match or author.
-              print(f'{name}: exit={code}; findings={len(findings or [])}')
-              if name == 'history':
-                  expected = [f for f in (findings or []) if f.get('File') == '.env.local' and f.get('Commit', '').startswith('c87c6cb2da76')]
-                  print(f'historical known incident matches={len(expected)}; other findings={len(findings or []) - len(expected)}')
-          PY
-          test "$current" -eq 0 && test "$history" -eq 0
+          python scripts/history-risk-policy.py "$temp" "$current" "$history"
+  insights-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify legacy recovery never publishes editorial source or fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$(mktemp -d "$RUNNER_TEMP/pb4-fallback-XXXXXX")"
+          server=""
+          trap 'if [ -n "$server" ]; then kill "$server" 2>/dev/null || true; fi; rm -rf "$fixture"' EXIT
+          git archive HEAD | tar -x -C "$fixture"
+          cd "$fixture"
+          mkdir -p content/articles/test-private/resources
+          printf '%s\n' 'PB4_RECOVERY_PRIVATE_FIXTURE_MARKER' > content/articles/test-private/pl.md
+          printf '%s\n' 'PB4_RECOVERY_PRIVATE_FIXTURE_MARKER' > content/articles/test-private/en.md
+          printf '%s\n' '{"status":"draft","id":"test-private"}' > content/articles/test-private/article.json
+          printf '%s\n' 'PB4_RECOVERY_PRIVATE_FIXTURE_MARKER' > content/articles/test-private/resources/sample.txt
+          npm ci
+          npm run build
+          npm run check:dist
+          node scripts/verify-fallback-content.mjs
+          npm run preview -- --host 127.0.0.1 --port 4174 --strictPort >"$RUNNER_TEMP/pb4-fallback-preview.log" 2>&1 &
+          server=$!
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4174/pl/ -o /dev/null && break; sleep 1; done
+          node scripts/verify-fallback-content.mjs --http
