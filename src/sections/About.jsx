@@ -140,6 +140,7 @@ export function About({ text }) {
       <div className="section-inner">
         <SectionHeader kicker={text.kicker} title={text.title} inverted />
 
+        {text.stats && <dl className="executive-stats">{text.stats.map(([value,label])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
         <div className="about-grid">
           <motion.div
             className="about-copy"

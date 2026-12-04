@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import { motion } from 'motion/react'
 import { BrandMark, PlusIcon } from '../icons'
-import { languages, homeFor } from '../routes/registry.mjs'
+import { languages, homeFor, homeNavigation } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -26,6 +26,9 @@ export const Navbar = forwardRef(function Navbar(
         </a>
       </div>
 
+      <nav className="desktop-navigation" aria-label={text.primaryNavigation} inert={menuOpen?true:undefined}>
+        {homeNavigation.map(item=><a key={item.id} href={item.href}>{item.id==='home'?text.homeLabel:text[item.id]}</a>)}
+      </nav>
       <div className="nav-right">
         <div className="language-switch" role="group" aria-label={text.language}>
           {['pl', 'en'].map((code) => (
