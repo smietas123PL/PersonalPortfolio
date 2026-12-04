@@ -13,6 +13,7 @@ export const Navbar = forwardRef(function Navbar(
   return (
     <motion.header
       className="navbar"
+      inert={menuOpen?true:undefined}
       initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease }}

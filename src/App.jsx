@@ -31,7 +31,7 @@ export default function App({route,articleHtml,buildYear=new Date().getFullYear(
  let page
  switch(route.layout){
   case 'home':
-   page=<><Hero text={home.hero} primaryHref={url('approach')}/><Challenges text={home.challenges}/>
+   page=<><Hero language={language} text={home.hero} primaryHref={url('approach')}/><Challenges text={home.challenges}/>
     <About text={about} compact actions={<Actions><Action href={url('about')}>{identity.about.more}</Action></Actions>}/>
     <Expertise text={home.expertise} actions={<Actions><Action href={url('expertise')}>{identity.expertise.more}</Action></Actions>}/>
     <Approach text={home.approach} actions={<Actions><Action href={url('approach')}>{framework.more}</Action></Actions>}/>
