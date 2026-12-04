@@ -1386,3 +1386,22 @@ footer {
 .executive-stats div{display:flex;flex-direction:column-reverse;gap:.5rem;padding:1.5rem 0;border-top:1px solid var(--border-dark)}
 .executive-stats dt{color:var(--muted-dark);line-height:1.4}
 .executive-stats dd{margin:0;font-size:clamp(2rem,5vw,4rem);line-height:1.1;letter-spacing:-.055em;font-weight:500}
+
+/* PB4 Executive Identity — reuse the original visual tokens. */
+.page-intro .section-inner{padding-top:clamp(7.5rem,15vw,13rem);padding-bottom:clamp(3rem,7vw,6rem)}
+.page-intro h1,.contact-teaser h2{margin:0;max-width:18ch;font-size:clamp(2.4rem,6.6vw,6.3rem);line-height:1.04;font-weight:300;letter-spacing:-.06em;text-wrap:balance;overflow-wrap:break-word}
+.page-lead,.contact-teaser .section-inner>p:not(.section-kicker){max-width:65ch;color:var(--muted-light);font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.65;margin-top:1.5rem}
+.page-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.page-action{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.15rem;min-height:44px;border:1px solid currentColor;border-radius:999px;max-width:100%;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.page-action:hover{text-decoration:underline;text-underline-offset:.2em}
+.pillar-challenge,.pillar-outcome{font-size:.95rem;line-height:1.55}
+.pillar-label{font-size:.82rem!important;font-weight:600;letter-spacing:.03em}
+.pillar-outcome{margin-top:1rem!important;padding-top:1rem;border-top:1px solid var(--border-light)}
+.site-footer{color:#fff;background:var(--surface-dark)}
+.site-footer .section-inner{padding-top:2.5rem;padding-bottom:1.5rem}
+.site-footer nav,.footer-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem}
+.site-footer nav a,.footer-contact a{padding:.5rem 0;overflow-wrap:anywhere;line-height:1.5}
+.footer-contact{margin-top:1rem;color:var(--muted-dark)}
+.site-footer .footer-meta{margin-top:2rem}
+.site-footer a:hover,.desktop-navigation a[aria-current="page"],.menu-panel a[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}
+.clipboard-feedback{min-height:1.5em;margin:.75rem 0 0;font-size:.875rem;line-height:1.5;color:inherit}

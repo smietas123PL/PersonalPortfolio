@@ -10,7 +10,7 @@ for(const route of routes){
   const language=route.language
   const file=resolve(dist,route.file)
   let html=readFileSync(file,'utf8')
-  const markup=render(language,year)
+  const markup=render(route,year)
   if(!/<h1(?:\s|>)/.test(markup)||!markup.includes('id="main-content"'))throw Error('Missing prerendered content '+language)
   for(const [,asset] of markup.matchAll(/(?:src|href)="\/(assets\/[^"?#]+)"/g)){
     if(!clientFiles.has(asset)||!existsSync(resolve(dist,asset)))throw Error('SSR/client asset mismatch: '+asset)
@@ -19,7 +19,7 @@ for(const route of routes){
   html=html.replace('<div id="root"></div>',()=>`<div id="root" data-prerendered="true" data-build-year="${year}">${markup}</div>`)
   if(!html.includes('rel="canonical" href="'+absolute(route.path)+'"'))throw Error('canonical mismatch '+route.id)
   writeFileSync(file,html)
-  console.log('PASS SSG /'+language+'/')
+  console.log('PASS SSG '+route.path)
 }
 writeFileSync(resolve(dist,'sitemap.xml'),sitemap())
 const robots=readFileSync(resolve('public/robots.txt'),'utf8').replaceAll('https://www.gregcieslik.pl',canonicalOrigin)

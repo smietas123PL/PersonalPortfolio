@@ -1,18 +1,103 @@
-export const canonicalOrigin = 'https://gregcieslik.pl'
-export const languages = Object.freeze(['pl','en'])
-export const gateway = Object.freeze({id:'gateway',path:'/',file:'index.html',layout:'gateway'})
-export const routes = Object.freeze([
- Object.freeze({id:'home-pl',language:'pl',path:'/pl/',file:'pl/index.html',partner:'home-en',layout:'home'}),
- Object.freeze({id:'home-en',language:'en',path:'/en/',file:'en/index.html',partner:'home-pl',layout:'home'}),
-])
-export const indexableRoutes=Object.freeze([gateway,...routes])
-export const homeFor=language=>routes.find(route=>route.language===language)
-export const partnerFor=route=>routes.find(candidate=>candidate.id===route.partner)
-export const absolute=path=>new URL(path,canonicalOrigin).href
-export const homeNavigation=Object.freeze([
- {id:'home',href:'#top'}, {id:'about',href:'#about'}, {id:'expertise',href:'#expertise'}, {id:'approach',href:'#approach'}, {id:'contact',href:'#contact'},
+export const canonicalOrigin='https://gregcieslik.pl'
+export const languages=Object.freeze(['pl','en'])
+export const gateway=Object.freeze({id:'gateway',path:'/',file:'index.html',layout:'gateway'})
+export const routes=Object.freeze([
+  {
+    "id": "home-pl",
+    "language": "pl",
+    "path": "/pl/",
+    "file": "pl/index.html",
+    "partner": "home-en",
+    "layout": "home",
+    "title": "Wartość biznesowa i technologia",
+    "description": "Managing IT Director z ponad 17-letnim doświadczeniem, łączący strategię, przywództwo i technologię z wartością biznesową."
+  },
+  {
+    "id": "home-en",
+    "language": "en",
+    "path": "/en/",
+    "file": "en/index.html",
+    "partner": "home-pl",
+    "layout": "home",
+    "title": "Business Value & Technology",
+    "description": "Managing IT Director with 17+ years of experience, connecting strategy, leadership and technology with business value."
+  },
+  {
+    "id": "about-pl",
+    "language": "pl",
+    "path": "/pl/o-mnie/",
+    "file": "pl/o-mnie/index.html",
+    "partner": "about-en",
+    "layout": "about",
+    "title": "O mnie",
+    "description": "Profil zawodowy, przywództwo globalnej organizacji IT, doświadczenie, Executive MBA i wybrane kwalifikacje Grzegorza Cieślika."
+  },
+  {
+    "id": "about-en",
+    "language": "en",
+    "path": "/en/about/",
+    "file": "en/about/index.html",
+    "partner": "about-pl",
+    "layout": "about",
+    "title": "About",
+    "description": "Executive profile, global IT leadership, experience, Executive MBA and selected credentials of Grzegorz Cieślik."
+  },
+  {
+    "id": "expertise-pl",
+    "language": "pl",
+    "path": "/pl/kompetencje/",
+    "file": "pl/kompetencje/index.html",
+    "partner": "expertise-en",
+    "layout": "expertise",
+    "title": "Kompetencje",
+    "description": "Sześć filarów łączących strategię, technologię, przywództwo i realizację wartości biznesowej."
+  },
+  {
+    "id": "expertise-en",
+    "language": "en",
+    "path": "/en/expertise/",
+    "file": "en/expertise/index.html",
+    "partner": "expertise-pl",
+    "layout": "expertise",
+    "title": "Expertise",
+    "description": "Six pillars connecting business strategy, technology, leadership and value delivery."
+  },
+  {
+    "id": "contact-pl",
+    "language": "pl",
+    "path": "/pl/kontakt/",
+    "file": "pl/kontakt/index.html",
+    "partner": "contact-en",
+    "layout": "contact",
+    "title": "Kontakt",
+    "description": "Kontakt z Grzegorzem Cieślikiem w sprawach strategii, przywództwa, transformacji i technologii — e-mail oraz LinkedIn."
+  },
+  {
+    "id": "contact-en",
+    "language": "en",
+    "path": "/en/contact/",
+    "file": "en/contact/index.html",
+    "partner": "contact-pl",
+    "layout": "contact",
+    "title": "Contact",
+    "description": "Connect with Grzegorz Cieślik about strategy, leadership, transformation and technology — email and LinkedIn."
+  }
 ].map(Object.freeze))
+export const indexableRoutes=Object.freeze([gateway,...routes])
+export const routeById=id=>routes.find(r=>r.id===id)
+export const routeFor=(language,layout)=>routes.find(r=>r.language===language&&r.layout===layout)
+export const routeForPath=path=>routes.find(r=>r.path===(path.endsWith('/')?path:path+'/'))
+export const homeFor=language=>routeFor(language,'home')
+export const partnerFor=route=>routeById(route.partner)
+export const absolute=path=>new URL(path,canonicalOrigin).href
+export const navigationFor=route=>['home','about','expertise','approach','contact'].map(id=>{
+ const destination=routeFor(route.language,id)
+ return {id,href:destination?.path??homeFor(route.language).path+'#approach',current:destination?.id===route.id}
+})
 export function sitemap(){
- const links=routes.map(r=>`    <xhtml:link rel="alternate" hreflang="${r.language}" href="${absolute(r.path)}" />`).join('\n')
- return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+indexableRoutes.map(r=>'  <url>\n    <loc>'+absolute(r.path)+'</loc>\n'+links+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+absolute(gateway.path)+'" />\n  </url>').join('\n')+'\n</urlset>\n'
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+indexableRoutes.map(r=>{
+  const pair=r===gateway?languages.map(homeFor):languages.map(lang=>routeFor(lang,r.layout))
+  const links=pair.map(p=>'    <xhtml:link rel="alternate" hreflang="'+p.language+'" href="'+absolute(p.path)+'" />').join('\n')
+  return '  <url>\n    <loc>'+absolute(r.path)+'</loc>\n'+links+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+absolute('/')+'" />\n  </url>'
+ }).join('\n')+'\n</urlset>\n'
 }

@@ -2,15 +2,15 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRightIcon, LinkedInIcon } from '../icons'
 import { LINKEDIN_URL } from '../content'
-import { homeNavigation } from '../routes/registry.mjs'
+import { navigationFor } from '../routes/registry.mjs'
 
 const ease = [0.16, 1, 0.3, 1]
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function MenuOverlay({ open, onClose, text, triggerRef }) {
+export function MenuOverlay({ open, onClose, text, triggerRef, route }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
-  const links = homeNavigation.map(item=>[item.href,item.id==='home'?text.homeLabel:text[item.id]])
+  const links = navigationFor(route).map(item=>[item.href,item.id==='home'?text.homeLabel:text[item.id],item.current])
 
   useEffect(() => {
     if (!open) return undefined
@@ -81,10 +81,11 @@ export function MenuOverlay({ open, onClose, text, triggerRef }) {
             </button>
 
             <nav className="menu-panel" aria-label={text.primaryNavigation}>
-              {links.map(([href, label], index) => (
+              {links.map(([href, label, current], index) => (
                 <motion.a
                   key={href}
                   href={href}
+                  aria-current={current?'page':undefined}
                   onClick={onClose}
                   initial={{ y: 18, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}

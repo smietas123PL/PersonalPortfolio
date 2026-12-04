@@ -14,6 +14,36 @@
       "source": "/en",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/pl/o-mnie",
+      "destination": "/pl/o-mnie/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/kompetencje",
+      "destination": "/pl/kompetencje/",
+      "permanent": true
+    },
+    {
+      "source": "/en/expertise",
+      "destination": "/en/expertise/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/kontakt",
+      "destination": "/pl/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/contact/",
+      "permanent": true
     }
   ],
   "headers": [

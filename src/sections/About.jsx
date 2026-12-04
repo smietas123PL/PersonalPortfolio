@@ -134,7 +134,7 @@ function Credentials({ text }) {
   )
 }
 
-export function About({ text }) {
+export function About({ text, compact=false, actions }) {
   return (
     <section className="about-section" id="about">
       <div className="section-inner">
@@ -153,7 +153,7 @@ export function About({ text }) {
             <blockquote>{text.quote}</blockquote>
           </motion.div>
 
-          <div className="fact-list">
+          {!compact && <div className="fact-list">
             {text.facts.map(([label, value], index) => (
               <motion.div
                 className="fact-row"
@@ -167,10 +167,10 @@ export function About({ text }) {
                 <strong>{value}</strong>
               </motion.div>
             ))}
-          </div>
+          </div>}
         </div>
-
-        <Credentials text={text.credentials} />
+        {actions}
+        {!compact && <Credentials text={text.credentials} />}
       </div>
     </section>
   )
