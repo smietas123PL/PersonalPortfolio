@@ -89,6 +89,8 @@ try {
         assert.ok(await node.evaluate(e=>{for(let n=e;n;n=n.parentElement){if(Number(getComputedStyle(n).opacity)===0)return false}return true}),selector+' hidden');
       }
       assert.equal(await page.locator('video').count(),0);
+      assert.ok(await page.locator('.nojs-navigation').isVisible());
+      assert.equal(await page.locator('.nojs-navigation a').count(),4);
       console.log('PASS no JavaScript '+language);
     } catch(e){failures++;console.error('FAIL no JavaScript '+language+' '+e.message.slice(0,200));}
     finally{await page.close();}

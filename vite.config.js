@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { canonicalOrigin, routes } from './src/routes/registry.mjs'
 
 const rootDir = dirname(fileURLToPath(import.meta.url))
 
@@ -10,6 +11,7 @@ const globalHeaders = Object.fromEntries(hosting.headers.find(rule => rule.sourc
 
 export default defineConfig(({ isSsrBuild }) => ({
   preview: { headers: globalHeaders },
+  plugins: [{name:'pb4-canonical-origin', transformIndexHtml: {order:'pre', handler:html=>html.replaceAll('https://www.gregcieslik.pl',canonicalOrigin)}}],
   esbuild: {
     jsx: 'automatic',
   },
@@ -23,8 +25,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     rollupOptions: {
       input: {
         index: resolve(rootDir, 'index.html'),
-        pl: resolve(rootDir, 'pl/index.html'),
-        en: resolve(rootDir, 'en/index.html'),
+        ...Object.fromEntries(routes.map(r=>[r.id,resolve(rootDir,r.file)])),
       },
     },
   },
