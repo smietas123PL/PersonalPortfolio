@@ -29,7 +29,8 @@ jobs:
           GOBIN="$temp/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
           export PATH="$temp/venv/bin:$temp/bin:$PATH"
           git clone --mirror https://github.com/smietas123PL/PersonalPortfolio.git "$temp/mirror.git" >"$temp/clone.log" 2>&1
-          # Remove remote configuration without deleting any captured refs.
-          git -C "$temp/mirror.git" config --remove-section remote.origin
-          test -z "$(git -C "$temp/mirror.git" remote)"
+          # Retain fresh-clone sanity check, but make the sole remote unreachable.
+          git -C "$temp/mirror.git" remote set-url origin "$temp/nonexistent-remote"
+          git -C "$temp/mirror.git" remote set-url --push origin "$temp/nonexistent-remote"
+          test ! -e "$temp/nonexistent-remote"
           python "$GITHUB_WORKSPACE/scripts/history-rehearsal.py" "$temp"

@@ -7,7 +7,10 @@ mirror=temp/"mirror.git"
 def git(*args):
     return subprocess.check_output(["git","-C",str(mirror),*args],stderr=subprocess.DEVNULL)
 assert git("rev-parse","--is-bare-repository").strip()==b"true"
-assert not git("remote").strip()
+assert git("remote").strip()==b"origin"
+assert git("remote","get-url","origin").decode().strip()==str(temp/"nonexistent-remote")
+assert git("remote","get-url","--push","origin").decode().strip()==str(temp/"nonexistent-remote")
+assert not (temp/"nonexistent-remote").exists()
 def refs():
     return dict(line.split(" ",1) for line in git("for-each-ref","--format=%(refname) %(objectname)").decode().splitlines())
 def listing(sha,exclude=False):
@@ -44,9 +47,14 @@ print("Captured refs: heads="+str(sum(k.startswith("refs/heads/") for k in befor
 expected={k:listing(v,True) for k,v in before.items()}
 original={k:git("rev-parse",v+"^{tree}").decode().strip() for k,v in before.items()}
 scan("before",23)
-# Only local temporary clone is rewritten. No remotes and no push credentials.
+# Only local temporary clone is rewritten. Origin points to nonexistent local path.
 with (temp/"filter.log").open("wb") as out:
-    subprocess.run(["git","filter-repo","--sensitive-data-removal","--no-fetch","--invert-paths","--path",".env.local"],cwd=mirror,stdout=out,stderr=out,check=True)
+    result=subprocess.run(["git","filter-repo","--sensitive-data-removal","--no-fetch","--invert-paths","--path",".env.local"],cwd=mirror,stdout=out,stderr=out)
+if result.returncode:
+    message=(temp/"filter.log").read_text(errors="replace")
+    for key in ["expected one remote, origin","expected freshly packed repo","does not look like a fresh clone","unrecognized arguments","fatal:"]:
+        if key in message: print("Filter diagnostic: "+key,flush=True)
+    raise SystemExit("Local filter failed; raw logs intentionally withheld")
 assert not git("remote").strip()
 after=refs()
 assert set(before)==set(after),"Unexpected ref creation/removal"
