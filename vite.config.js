@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
-import { canonicalOrigin, routes } from './src/routes/registry.mjs'
+import { canonicalOrigin, staticRoutes } from './src/routes/registry.mjs'
 
 const rootDir = dirname(fileURLToPath(import.meta.url))
 
@@ -25,7 +25,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     rollupOptions: {
       input: {
         index: resolve(rootDir, 'index.html'),
-        ...Object.fromEntries(routes.map(r=>[r.id,resolve(rootDir,r.file)])),
+        ...Object.fromEntries(staticRoutes.map(r=>[r.id,resolve(rootDir,r.file)])),
       },
     },
   },

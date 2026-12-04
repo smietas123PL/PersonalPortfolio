@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { articles } from '../src/generated/articles.mjs';
 import { routes,partnerFor } from '../src/routes/registry.mjs';
 const require=createRequire(import.meta.url);
 if (!process.env.PB4_PLAYWRIGHT || !process.env.PB4_CHROME) throw Error('Browser tooling unavailable');
@@ -43,7 +44,7 @@ try {
         await trigger.click();
         await page.locator('[role="dialog"]').waitFor({state:'visible'});
         assert.equal(await trigger.getAttribute('aria-expanded'),'true');
-        assert.equal(await page.locator('.menu-panel a:not(.menu-linkedin)').count(),5);
+        assert.equal(await page.locator('.menu-panel a:not(.menu-linkedin)').count(),articles.length?6:5);
         assert.equal(await page.locator('.menu-panel a[href="#proof"]').count(),0);
         await page.keyboard.press('Escape');
         await page.locator('[role="dialog"]').waitFor({state:'detached'});
@@ -108,7 +109,7 @@ try {
       }
       assert.equal(await page.locator('video').count(),0);
       assert.ok(await page.locator('.nojs-navigation').isVisible());
-      assert.equal(await page.locator('.nojs-navigation a').count(),4);
+      assert.equal(await page.locator('.nojs-navigation a').count(),articles.length?5:4);
       console.log('PASS no JavaScript '+language);
     } catch(e){failures++;console.error('FAIL no JavaScript '+language+' '+e.message.slice(0,200));}
     finally{await page.close();}
@@ -160,7 +161,7 @@ try {
         }
         await page.locator('.menu-pill').click();
         await page.locator('[role="dialog"]').waitFor({state:'visible'});
-        assert.equal(await page.locator('.menu-panel a[aria-current="page"]').getAttribute('href'),route.path);
+        assert.equal(await page.locator('.menu-panel a[aria-current="page"]').getAttribute('href'),(route.layout==='article'?(route.language==='pl'?'/pl/artykuly/':'/en/insights/'):route.path));
         await page.keyboard.press('Escape');
         await page.locator('[role="dialog"]').waitFor({state:'detached'});
         assert.equal(errors.length,0);

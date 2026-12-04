@@ -129,3 +129,35 @@ jobs:
                   print(f'historical known incident matches={len(expected)}; other findings={len(findings or []) - len(expected)}')
           PY
           test "$current" -eq 0 && test "$history" -eq 0
+  insights-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Isolated editorial workflow, never deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$(mktemp -d "$RUNNER_TEMP/pb4-fixture-XXXXXX")"
+          server=""
+          trap 'if [ -n "$server" ]; then kill "$server" 2>/dev/null || true; fi; rm -rf "$fixture"' EXIT
+          git archive HEAD | tar -x -C "$fixture"
+          cd "$fixture"
+          export PB4_ISOLATED_FIXTURE=1
+          npm ci
+          node scripts/create-insights-fixture.mjs
+          npm run test
+          npm run build
+          npm run check:dist
+          npm install --prefix "$RUNNER_TEMP/pb4-fixture-browser" --no-save --ignore-scripts playwright@1.58.2
+          export PB4_PLAYWRIGHT="$RUNNER_TEMP/pb4-fixture-browser/node_modules/playwright"
+          export PB4_CHROME="$(command -v google-chrome || command -v chromium)"
+          npm run preview -- --host 127.0.0.1 --port 4174 --strictPort >"$RUNNER_TEMP/pb4-fixture-preview.log" 2>&1 &
+          server=$!
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4174/pl/ -o /dev/null && break; sleep 1; done
+          node scripts/verify-insights-fixture.mjs

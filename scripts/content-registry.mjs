@@ -9,6 +9,16 @@ const md=new MarkdownIt({html:true,linkify:false,typographer:false})
 // Tokenize every destination, including forbidden schemes. Render only after
 // validating ALL tokens; raw HTML never reaches the renderer.
 md.validateLink=()=>true
+const escapeHtml=md.utils.escapeHtml
+const originalImage=md.renderer.rules.image
+md.renderer.rules.image=(tokens,index,options,env,self)=>{
+ const token=tokens[index]
+ const image=originalImage(tokens,index,options,env,self)
+ const caption=token.meta?.caption
+ return image+(caption?'<span class="article-image-caption">'+escapeHtml(caption)+'</span>':'')
+}
+md.renderer.rules.table_open=()=>'<div class="article-table-scroll" tabindex="0"><table>\n'
+md.renderer.rules.table_close=()=>'</table></div>\n'
 const fail=message=>{throw new Error(message)}
 const required=(ok,message)=>{if(!ok)fail(message)}
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
@@ -75,12 +85,17 @@ function validatedMarkdown(source,article,lang,images){
  const visit=items=>{
   for(const token of items){
    required(!['html_inline','html_block'].includes(token.type),'Raw HTML is forbidden')
+   if(token.type==='heading_open'&&token.tag==='h1')token.tag='h2'
+   if(token.type==='heading_close'&&token.tag==='h1')token.tag='h2'
    if(token.type==='link_open')required(allowedLink(token.attrGet('href')),'Unsafe Markdown link')
    if(token.type==='image'){
     const path=token.attrGet('src'),asset=images.get(path)
     required(!!asset,'Unregistered or remote Markdown image')
     required(token.content===asset.alt[lang],'Image alt must match localized metadata')
     token.attrSet('src','/media/articles/'+article.id+'/'+path)
+    token.attrSet('loading','lazy')
+    token.attrSet('decoding','async')
+    token.meta={caption:asset.caption?.[lang]}
    }
    if(token.children)visit(token.children)
   }

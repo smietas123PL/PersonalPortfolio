@@ -1,16 +1,31 @@
-import { readFileSync,writeFileSync,existsSync,rmSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readFileSync,writeFileSync,existsSync,rmSync,mkdirSync,copyFileSync } from 'node:fs'
+import { resolve,dirname } from 'node:path'
 import { render } from '../.pb4-ssg/entry-server.js'
-import { routes,sitemap,absolute,canonicalOrigin } from '../src/routes/registry.mjs'
+import { routes,sitemap,absolute,canonicalOrigin,homeFor,navigationFor } from '../src/routes/registry.mjs'
+import { dynamicTemplate } from './insights-html.mjs'
 const dist=resolve('dist')
+const rows=JSON.parse(readFileSync('.pb4-content/articles.json','utf8'))
+const compiledHomes=Object.fromEntries(['pl','en'].map(lang=>[lang,readFileSync(resolve(dist,homeFor(lang).file),'utf8')]))
+for(const row of rows)for(const asset of row.assets){
+ const dest=resolve(dist,'media/articles',row.metadata.id,asset.path)
+ mkdirSync(dirname(dest),{recursive:true})
+ copyFileSync(resolve('content/articles',row.metadata.id,asset.path),dest)
+}
 const manifest=JSON.parse(readFileSync(resolve(dist,'.vite/manifest.json'),'utf8'))
 const clientFiles=new Set(Object.values(manifest).flatMap(entry=>[entry.file,...(entry.assets||[]),...(entry.css||[])]))
 const year=new Date().getUTCFullYear()
 for(const route of routes){
   const language=route.language
   const file=resolve(dist,route.file)
-  let html=readFileSync(file,'utf8')
-  const markup=render(route,year)
+  const article=rows.find(row=>row.metadata.id===route.articleId)
+  const dynamic=['article','insights'].includes(route.layout)
+  let html=dynamic?dynamicTemplate(route,article?.metadata,compiledHomes[language]):readFileSync(file,'utf8')
+  if(!dynamic&&rows.length){
+   const link=navigationFor(route).find(x=>x.id==='insights').href
+   const label=language==='pl'?'Artykuły':'Insights'
+   html=html.replace('</nav></noscript>','<a href="'+link+'">'+label+'</a></nav></noscript>')
+  }
+  const markup=render(route,year,article?.html?.[language])
   if(!/<h1(?:\s|>)/.test(markup)||!markup.includes('id="main-content"'))throw Error('Missing prerendered content '+language)
   for(const [,asset] of markup.matchAll(/(?:src|href)="\/(assets\/[^"?#]+)"/g)){
     if(!clientFiles.has(asset)||!existsSync(resolve(dist,asset)))throw Error('SSR/client asset mismatch: '+asset)
@@ -18,6 +33,7 @@ for(const route of routes){
   if(!html.includes('<div id="root"></div>'))throw Error('Missing root placeholder '+language)
   html=html.replace('<div id="root"></div>',()=>`<div id="root" data-prerendered="true" data-build-year="${year}">${markup}</div>`)
   if(!html.includes('rel="canonical" href="'+absolute(route.path)+'"'))throw Error('canonical mismatch '+route.id)
+  mkdirSync(dirname(file),{recursive:true})
   writeFileSync(file,html)
   console.log('PASS SSG '+route.path)
 }
