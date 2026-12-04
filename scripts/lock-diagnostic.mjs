@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+const lock=JSON.parse(readFileSync('package-lock.json','utf8'));
+const pkg=JSON.parse(readFileSync('package.json','utf8'));
+if(lock.packages?.['']?.devDependencies?.vite!==pkg.devDependencies.vite) throw Error('root mismatch');
+for(const x of Object.values(lock.packages)) if(x.resolved && !x.resolved.startsWith('https://registry.npmjs.org/')) throw Error('Unexpected registry');
+const data=Buffer.from(JSON.stringify(lock),'utf8').toString('base64');
+const n=Math.ceil(data.length/1600);
+console.log('PB4LOCKCOUNT '+n);
+for(let i=0;i<n;i++) console.log('PB4LOCK '+i+' '+data.slice(i*1600,(i+1)*1600));
+console.error('Diagnostic only; stop before deployment.');
+process.exitCode=1;
