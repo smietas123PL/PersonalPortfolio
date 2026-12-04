@@ -1,0 +1,50 @@
+name: PB4 release qualification (nonproduction QA)
+on:
+  push:
+    branches:
+      - work/pb4-web-rel-01-qa
+permissions:
+  contents: read
+jobs:
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test exact accepted source in an isolated archive
+        shell: bash
+        env:
+          PB4_ENGINE: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          accepted="b116b73f5b0a8dc81f6d857d4f6df1e0b79129ef"
+          test "$(git rev-parse HEAD^)" = "$accepted"
+          test "$(git rev-parse "$accepted^{tree}")" = "bfe7e257585992e8afe322c48abd40f6dcca1d48"
+          qa="$GITHUB_WORKSPACE/scripts/release-cross-browser.mjs"
+          candidate="$(mktemp -d "$RUNNER_TEMP/pb4-release-qa-XXXXXX")"
+          server=""
+          trap 'if [ -n "$server" ]; then kill "$server" 2>/dev/null || true; fi; rm -rf "$candidate"' EXIT
+          git archive "$accepted" | tar -x -C "$candidate"
+          cd "$candidate"
+          echo "PB4 accepted candidate $accepted"
+          npm ci
+          npm run build
+          npm run check:dist
+          npm run check:security
+          npm install --prefix "$RUNNER_TEMP/pb4-qa-browser" --no-save --ignore-scripts playwright@1.58.2
+          export PB4_PLAYWRIGHT="$RUNNER_TEMP/pb4-qa-browser/node_modules/playwright"
+          "$RUNNER_TEMP/pb4-qa-browser/node_modules/.bin/playwright" install --with-deps "$PB4_ENGINE"
+          export PB4_CANDIDATE_DIR="$candidate"
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >"$RUNNER_TEMP/pb4-release-qa.log" 2>&1 &
+          server=$!
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/pl/ -o /dev/null && break; sleep 1; done
+          node "$qa"
