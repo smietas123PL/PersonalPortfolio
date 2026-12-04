@@ -23,7 +23,8 @@ for(const route of routes){
   assert.equal((html.match(/class="expertise-card"/g)||[]).length,6)
   assert.equal((html.match(/class="step-row"/g)||[]).length,6)
   assert.ok(!html.includes('class="credentials-block"'))
-  assert.ok(html.includes('href="#approach"'))
+  assert.ok(html.includes('href="'+(route.language==='pl'?'/pl/moje-podejscie/':'/en/my-approach/')+'"'))
+  assert.ok(html.includes('id="approach"'))
  }else if(route.layout==='about'){
   assert.ok(html.includes('class="credentials-block"'))
   assert.equal((html.match(/class="credential-row education-row"/g)||[]).length,6)
@@ -31,6 +32,11 @@ for(const route of routes){
   assert.ok(html.includes('2025')&&html.includes('Executive Master of Business Administration'))
  }else if(route.layout==='expertise'){
   for(const cls of ['expertise-card','pillar-challenge','pillar-outcome'])assert.equal((html.match(new RegExp('class="'+cls+'"','g'))||[]).length,6)
+ }else if(route.layout==='approach'){
+  for(const id of ['principles','lifecycle','dimensions'])assert.ok(html.includes('id="'+id+'"'))
+  assert.equal((html.match(/class="framework-item"/g)||[]).length,18)
+  assert.equal((html.match(/class="framework-indicator"/g)||[]).length,6)
+  assert.equal((html.match(/class="framework-map-link"/g)||[]).length,3)
  }else if(route.layout==='contact'){
   assert.ok(html.includes('mailto:kontakt@gregcieslik.pl')&&html.includes('class="clipboard-feedback"'))
   assert.ok(!/<form(?:\s|>)/.test(html))

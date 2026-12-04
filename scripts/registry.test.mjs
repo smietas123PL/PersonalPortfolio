@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {routes,homeFor,partnerFor,sitemap,absolute,indexableRoutes,gateway,navigationFor,routeForPath,routeFor} from '../src/routes/registry.mjs'
 test('unique active paths and reciprocal partners',()=>{
- assert.equal(routes.length,8)
+ assert.equal(routes.length,10)
  assert.equal(new Set(routes.map(r=>r.path)).size,routes.length)
  for(const route of routes){assert.equal(partnerFor(partnerFor(route)).id,route.id);assert.notEqual(partnerFor(route).language,route.language);assert.equal(partnerFor(route).layout,route.layout);assert.equal(routeForPath(route.path).id,route.id);assert.equal(homeFor(route.language).layout,'home')}
 })
@@ -20,7 +20,7 @@ test('gateway and active navigation have no future or removed destinations',()=>
   const nav=navigationFor(route)
   assert.equal(nav.length,5)
   assert.equal(nav.filter(x=>x.current).length,1)
-  assert.equal(nav.find(x=>x.id==='approach').href,homeFor(route.language).path+'#approach')
+  assert.equal(nav.find(x=>x.id==='approach').href,routeFor(route.language,'approach').path)
   for(const item of nav)assert.ok(routeForPath(item.href.split('#')[0]))
  }
  assert.equal(routeFor('en','insights'),undefined)
