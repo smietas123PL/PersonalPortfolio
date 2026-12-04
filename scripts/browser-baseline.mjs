@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { routes,partnerFor } from '../src/routes/registry.mjs';
 const require=createRequire(import.meta.url);
 if (!process.env.PB4_PLAYWRIGHT || !process.env.PB4_CHROME) throw Error('Browser tooling unavailable');
 const { chromium }=require(process.env.PB4_PLAYWRIGHT);
@@ -111,6 +112,70 @@ try {
       console.log('PASS no JavaScript '+language);
     } catch(e){failures++;console.error('FAIL no JavaScript '+language+' '+e.message.slice(0,200));}
     finally{await page.close();}
+  }
+  for(const route of routes.filter(r=>r.layout!=='home')){
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+      const errors=[];
+      page.on('pageerror',()=>errors.push('pageerror'));
+      page.on('console',m=>{if(m.type()==='error'&&/hydrat|Minified React error #4(?:18|19|21|22|23|24|25)/i.test(m.text()))errors.push('hydration-error')});
+      await page.addInitScript(()=>{window.__pb4CspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.__pb4CspViolations.push(e.effectiveDirective));});
+      try{
+        const response=await page.goto('http://127.0.0.1:4173'+route.path);
+        assert.equal(response.status(),200);
+        assert.equal(await page.locator('h1').count(),1);
+        assert.ok(await page.locator('h1').isVisible());
+        await page.waitForTimeout(500);
+        assert.equal(await page.locator('html').getAttribute('lang'),route.language);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        assert.equal(await page.locator('.language-switch a[lang="'+partnerFor(route).language+'"]').getAttribute('href'),partnerFor(route).path);
+        if(route.layout==='about'){
+          assert.equal(await page.locator('.education-row').count(),6);
+          assert.equal(await page.locator('.certification-row').count(),8);
+          await page.locator('.certification-history summary').click();
+          assert.ok(await page.locator('.certification-history').getAttribute('open')!==null);
+          assert.equal(await page.locator('.certification-row small').count(),2);
+        }else if(route.layout==='expertise'){
+          assert.equal(await page.locator('.pillar-challenge').count(),6);
+          assert.equal(await page.locator('.pillar-outcome').count(),6);
+        }else if(route.layout==='contact'){
+          assert.ok(await page.locator('main a[href="mailto:kontakt@gregcieslik.pl"]').count()>0);
+          assert.equal(await page.locator('main form').count(),0);
+          const copy=page.locator('main button.contact-button');
+          await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('test denied')}}});document.execCommand=()=>false});
+          await copy.click();
+          await page.locator('.clipboard-feedback').filter({hasText:route.language==='pl'?'Nie udało':'Could not copy'}).waitFor();
+          await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copied=value}}})});
+          await copy.click();
+          assert.equal(await page.evaluate(()=>window.__copied),'kontakt@gregcieslik.pl');
+          await page.locator('.clipboard-feedback').filter({hasText:route.language==='pl'?'Skopiowano':'Copied'}).waitFor();
+        }
+        await page.locator('.menu-pill').click();
+        await page.locator('[role="dialog"]').waitFor({state:'visible'});
+        assert.equal(await page.locator('.menu-panel a[aria-current="page"]').getAttribute('href'),route.path);
+        await page.keyboard.press('Escape');
+        await page.locator('[role="dialog"]').waitFor({state:'detached'});
+        assert.equal(errors.length,0);
+        assert.deepEqual(await page.evaluate(()=>window.__pb4CspViolations),[]);
+        await page.locator('.language-switch a[lang="'+partnerFor(route).language+'"]').click();
+        await page.waitForURL('**'+partnerFor(route).path);
+        assert.equal(await page.locator('html').getAttribute('lang'),partnerFor(route).language);
+        console.log('PASS identity '+route.path+' '+width);
+      }catch(e){failures++;console.error('FAIL identity '+route.path+' '+width+' '+e.message.slice(0,200));}
+      finally{await page.close()}
+    }
+  }
+  for(const route of routes.filter(r=>r.layout!=='home')){
+   const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+   try{
+    assert.equal((await page.goto('http://127.0.0.1:4173'+route.path)).status(),200);
+    assert.ok(await page.locator('h1').isVisible());
+    assert.ok(await page.locator('.nojs-navigation').isVisible());
+    assert.ok(await page.locator('main').isVisible());
+    assert.equal(await page.locator('.language-switch a[lang="'+partnerFor(route).language+'"]').getAttribute('href'),partnerFor(route).path);
+    console.log('PASS identity no JavaScript '+route.path)
+   }catch(e){failures++;console.error('FAIL identity no JavaScript '+route.path+' '+e.message.slice(0,200))}
+   finally{await page.close()}
   }
 } finally {await browser.close();}
 if(failures) process.exitCode=1;
