@@ -17,8 +17,8 @@ md.renderer.rules.image=(tokens,index,options,env,self)=>{
  const caption=token.meta?.caption
  return image+(caption?'<span class="article-image-caption">'+escapeHtml(caption)+'</span>':'')
 }
-md.renderer.rules.table_open=()=>'<div class="article-table-scroll" tabindex="0"><table>\\n'
-md.renderer.rules.table_close=()=>'</table></div>\\n'
+md.renderer.rules.table_open=()=>'<div class="article-table-scroll" tabindex="0"><table>\n'
+md.renderer.rules.table_close=()=>'</table></div>\n'
 const fail=message=>{throw new Error(message)}
 const required=(ok,message)=>{if(!ok)fail(message)}
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
