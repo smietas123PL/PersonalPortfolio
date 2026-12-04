@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inspect} from './preflight.mjs';
+const fixture = () => { const pkg={version:'3.0.3',dependencies:{react:'19.2.8'},devDependencies:{vite:'8.2.0'},engines:{node:'24.x'}}; return {pkg,lock:{version:pkg.version,lockfileVersion:3,packages:{'':structuredClone(pkg)}},nodeVersion:'v24.0.0',trackedFiles:['.env.example','src/App.jsx'],gitAvailable:true}; };
+const failed = x => inspect(x).filter(c=>c.status==='FAIL').map(c=>c.id);
+test('valid synthetic fixture passes',()=>assert.deepEqual(failed(fixture()),[]));
+test('wrong Node major blocks',()=>{let x=fixture();x.nodeVersion='v22.16.0';assert.deepEqual(failed(x),['NODE-24']);});
+test('stale lockfile version blocks',()=>{let x=fixture();x.lock.version='2.2.0';assert.deepEqual(failed(x),['LOCK-VERSION']);});
+test('extra root dependency blocks',()=>{let x=fixture();x.lock.packages[''].devDependencies.extra='1.0.0';assert.deepEqual(failed(x),['LOCK-devDependencies']);});
+test('tracked env blocks without reading values',()=>{let x=fixture();x.trackedFiles.push('.env.local');assert.deepEqual(failed(x),['NO-TRACKED-ENV']);});
+test('unavailable Git fails closed',()=>{let x=fixture();x.gitAvailable=false;assert.deepEqual(failed(x),['GIT-AVAILABLE','NO-TRACKED-ENV']);});
+test('manifest-only retains runtime and dependency gates',()=>{let x=fixture();x.manifestOnly=true;x.gitAvailable=false;x.nodeVersion='v22.0.0';assert.deepEqual(failed(x),['NODE-24']);});

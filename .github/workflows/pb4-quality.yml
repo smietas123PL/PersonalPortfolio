@@ -1,0 +1,131 @@
+name: PB4 basic quality
+on:
+  push:
+    branches:
+      - main
+      - 'work/pb4-web-imp-*'
+      - '!work/*-diagnostic'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Clean checkout and gates
+        run: |
+          git status --short
+          node --version
+          npm --version
+          npm ci
+          npm run check
+      - name: Browser baseline (Chromium, local candidate)
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pb4-browser" --no-save --ignore-scripts playwright@1.58.2
+          export PB4_PLAYWRIGHT="$RUNNER_TEMP/pb4-browser/node_modules/playwright"
+          export PB4_CHROME="$(command -v google-chrome || command -v chromium)"
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >"$RUNNER_TEMP/pb4-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/pl/ -o /dev/null && break; sleep 1; done
+          node scripts/browser-baseline.mjs
+          # Baseline lab metrics, not field Core Web Vitals or a production gate score.
+          npm install --prefix "$RUNNER_TEMP/pb4-lighthouse" --no-save --ignore-scripts lighthouse@13.7.0
+          export CHROME_PATH="$PB4_CHROME"
+          for lang in pl en; do
+            for profile in mobile desktop; do
+              report="$RUNNER_TEMP/lh-$lang-$profile.json"
+              flags=()
+              if [ "$profile" = desktop ]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/pb4-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:4173/$lang/" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="$report" "${flags[@]}"
+              node scripts/report-lighthouse.mjs "$report" "$lang" "$profile"
+            done
+          done
+  dist-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build current candidate
+        run: |
+          npm ci
+          npm run build
+      - name: Scan generated dist (redacted, no raw findings)
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          set +e
+          "$RUNNER_TEMP/bin/gitleaks" dir dist --redact=100 --exit-code 23 --report-format json --report-path "$temp/dist.json" >"$temp/dist.log" 2>&1
+          rc=$?
+          set -e
+          python - "$temp/dist.json" "$rc" <<'PY'
+          import json, pathlib, sys
+          p=pathlib.Path(sys.argv[1])
+          print(f'dist: exit={sys.argv[2]}; findings={len(json.loads(p.read_text()) or []) if p.exists() else "unavailable"}')
+          PY
+          test "$rc" -eq 0
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned secret scanner
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+      - name: Scan current tree and history (no raw findings in logs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          scanner="$RUNNER_TEMP/bin/gitleaks"
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          # Positive control generated outside the repository; never print sample.
+          mkdir "$temp/fixture"
+          python - "$temp/fixture/sample.txt" <<'PY'
+          import sys
+          open(sys.argv[1], 'w').write('token = "' + 'ghp_' + 'AbC9xY7qM2nP4rS6tU8vW0zK1lJ3hG5fD2aB' + '"\n')
+          PY
+          set +e
+          "$scanner" dir "$temp/fixture" --redact=100 --exit-code 23 >"$temp/self.log" 2>&1
+          self=$?
+          set -e
+          test "$self" -eq 23 || { echo "Scanner positive control failed"; exit 1; }
+          set +e
+          "$scanner" dir . --redact=100 --exit-code 23 --report-format json --report-path "$temp/current.json" >"$temp/current.log" 2>&1
+          current=$?
+          "$scanner" git --log-opts="--all" --redact=100 --exit-code 23 --report-format json --report-path "$temp/history.json" >"$temp/history.log" 2>&1
+          history=$?
+          set -e
+          python - "$temp" "$current" "$history" <<'PY'
+          import json, pathlib, sys
+          root=pathlib.Path(sys.argv[1])
+          for name, code in zip(('current','history'), map(int,sys.argv[2:])):
+              p=root/(name+'.json')
+              findings=json.loads(p.read_text()) if p.exists() else []
+              # Only counts and allowlisted classification; never source content, token, match or author.
+              print(f'{name}: exit={code}; findings={len(findings or [])}')
+              if name == 'history':
+                  expected = [f for f in (findings or []) if f.get('File') == '.env.local' and f.get('Commit', '').startswith('c87c6cb2da76')]
+                  print(f'historical known incident matches={len(expected)}; other findings={len(findings or []) - len(expected)}')
+          PY
+          test "$current" -eq 0 && test "$history" -eq 0
