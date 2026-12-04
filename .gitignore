@@ -3,3 +3,8 @@ dist/
 .vercel/
 *.log
 .DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
